@@ -61,9 +61,10 @@ function M:showLanguageSelection()
         uk = "Українська",
         hu = "Magyar",
         pl = "Polski",
+        nl = "Nederlands",
     }
-    
-    local langs = self.loc and self.loc.available_languages or { "en", "de", "fr", "ru", "zh_CN", "tr", "pt_br", "es", "uk", "hu", "pl"}
+
+    local langs = self.loc and self.loc.available_languages or { "en", "de", "fr", "ru", "zh_CN", "tr", "pt_br", "es", "uk", "hu", "pl", "nl"}
     for _, code in ipairs(langs) do
         local name = LANGUAGE_NAMES[code] or code:upper()
         table.insert(items, {
@@ -170,6 +171,7 @@ function M:checkBookLanguageMatch()
         uk = "Українська",
         hu = "Magyar",
         pl = "Polski",
+        nl = "Nederlands",
     }
     
     local supported = {}
