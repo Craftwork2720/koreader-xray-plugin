@@ -60,11 +60,11 @@ function M:showLanguageSelection()
         es = "Español",
         uk = "Українська",
         hu = "Magyar",
-        pl = "Polski",
         nl = "Nederlands",
+        pl = "Polski",
     }
 
-    local langs = self.loc and self.loc.available_languages or { "en", "de", "fr", "ru", "zh_CN", "tr", "pt_br", "es", "uk", "hu", "pl", "nl"}
+    local langs = self.loc and self.loc.available_languages or { "en", "de", "fr", "ru", "zh_CN", "tr", "pt_br", "es", "uk", "hu", "nl", "pl" }
     for _, code in ipairs(langs) do
         local name = LANGUAGE_NAMES[code] or code:upper()
         table.insert(items, {
@@ -94,7 +94,7 @@ function M:resolveLanguage(code)
             supported[c] = 1
         end
     else
-        supported = { en=1, de=1, fr=1, ru=1, zh_CN=1, tr=1, pt_br=1, es=1, uk=1, hu=1, pl=1}
+        supported = { en=1, de=1, fr=1, ru=1, zh_CN=1, tr=1, pt_br=1, es=1, uk=1, hu=1, nl=1, pl=1 }
     end
     
     if code == "auto" or not code then
@@ -170,10 +170,10 @@ function M:checkBookLanguageMatch()
         es = "Español",
         uk = "Українська",
         hu = "Magyar",
-        pl = "Polski",
         nl = "Nederlands",
+        pl = "Polski",
     }
-    
+
     local supported = {}
     if self.loc and self.loc.available_languages then
         for _, c in ipairs(self.loc.available_languages) do
@@ -2276,7 +2276,7 @@ function M:showReasoningEffortSettings()
                         text = self.loc:t("about") or "About",
                         callback = function()
                             UIManager:show(InfoMessage:new{
-                                text = self.loc:t("reasoning_about") or "Controls 'thinking' depth for reasoning models:\n\n• Unset: No specific instruction sent; model uses its internal defaults.\n• Low: Fast, economical extraction for simple books.\n• Medium: Balanced depth for most narratives.\n• High: Detailed analysis for complex character webs.\n\nApplies to: GPT-5.x, DeepSeek Reasoner, Claude 4.5+ (extended thinking), and Gemini 2.5+.",
+                                text = self.loc:t("reasoning_about") or "Controls 'thinking' depth for reasoning models:\n\n• Unset: No specific instruction sent; model uses its internal defaults.\n• Low: Fast, economical extraction for simple books.\n• Medium: Balanced depth for most narratives.\n• High: Detailed analysis for complex character webs.\n\nApplies to: GPT-5.x (o1/o3/gpt-5), Claude (sonnet/opus/haiku), and Gemini 2.5+.\n\nNote: DeepSeek V4 reasons inherently — this setting has no effect on it.",
                                 timeout = 12
                             })
                         end
@@ -2354,25 +2354,7 @@ function M:showBetaChannelSettings()
     showSettings()
 end
 
-function M:checkWeeklyUpdate()
-    if not self.ai_helper or not self.ai_helper.settings then return end
-    
-    local last_check = self.ai_helper.settings.last_update_check or 0
-    local now = os.time()
-    local week_seconds = 7 * 24 * 60 * 60
-    
-    if (now - last_check) > week_seconds then
-        local NetworkMgr = require("ui/network/manager")
-        if NetworkMgr:isOnline() then
-            self:log("XRayPlugin: Triggering weekly silent update check")
-            self.ai_helper:saveSettings({ last_update_check = now })
-            local updater = require(plugin_path .. "xray_updater")
-            updater.checkSilentForUpdates(self.loc, self.ai_helper.settings.beta_channel_enabled)
-        else
-            self:log("XRayPlugin: Skipping weekly update check (offline)")
-        end
-    end
-end
+
 
 function M:toggleSeriesContextEnabled()
     if not self.ai_helper or not self.ai_helper.settings then return end
@@ -2425,14 +2407,8 @@ function M:checkSeriesContext()
     end
 
     local NetworkMgr = require("ui/network/manager")
-    if not NetworkMgr:isOnline() then
-        self:log("XRayPlugin: Series: checkSeriesContext: device is offline. Scheduling check when online.")
-        NetworkMgr:runWhenOnline(function()
-            self:log("XRayPlugin: Series: checkSeriesContext: Network is online now. Triggering check in 5 seconds.")
-            UIManager:scheduleIn(5, function()
-                self:checkSeriesContext()
-            end)
-        end)
+    if not NetworkMgr:isConnected() or not NetworkMgr:isOnline() then
+        self:log("XRayPlugin: Series: checkSeriesContext: device is offline, skipping silently.")
         return
     end
 
