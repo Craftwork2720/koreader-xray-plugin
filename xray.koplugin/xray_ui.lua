@@ -237,7 +237,7 @@ function M:checkBookLanguageMatch()
                     callback = function()
                         local current_cache = self.cache_manager:loadCache(self.ui.document.file) or {}
                         current_cache.ignore_lang_mismatch = true
-                        self.cache_manager:saveCache(self.ui.document.file, current_cache)
+                        self.cache_manager:asyncSaveCache(self.ui.document.file, current_cache)
                         UIManager:close(mismatch_dialog)
                     end
                 }
@@ -330,7 +330,8 @@ function M:showCharacters()
         local text = "• " .. name
         -- Aliases are no longer listed in the main character list to reduce clutter,
         -- as they are still visible in the individual character infobox.
-        if char.description and #char.description > 0 then text = text .. "\n  " .. char.description:sub(1, 80) .. (#char.description > 80 and "..." or "") end
+        local char_desc = self:resolveDescriptionForPage(char)
+        if char_desc and #char_desc > 0 and char_desc ~= "---" then text = text .. "\n  " .. char_desc:sub(1, 80) .. (#char_desc > 80 and "..." or "") end
         table.insert(items, { 
             text = text, 
             keep_menu_open = true,
@@ -356,6 +357,27 @@ function M:showCharacters()
         end,
     }
     UIManager:show(self.char_menu)
+
+    UIManager:scheduleIn(0.3, function()
+        if self.pending_duplicate_review and self.pending_duplicate_review.characters then
+            local pairs = self.pending_duplicate_review.characters
+            self.pending_duplicate_review.characters = nil
+            local ConfirmBox = require("ui/widget/confirmbox")
+            UIManager:show(ConfirmBox:new{
+                text = string.format(
+                    self.loc:t("pending_duplicates_prompt") or
+                    "AI found %d possible duplicate character(s) from the last fetch. Review now?",
+                    #pairs
+                ),
+                ok_text     = self.loc:t("review") or "Review",
+                cancel_text = self.loc:t("later")  or "Later",
+                ok_callback = function()
+                    self:showAIFindDuplicatesFlow(self.characters, "characters",
+                        self.loc:t("entity_label_characters") or "characters")
+                end,
+            })
+        end
+    end)
 end
 
 function M:findRelatedEntities(text, exclude_name)
@@ -529,11 +551,12 @@ function M:showCharacterDetails(character)
     end
     table.insert(lines, "")
     table.insert(lines, (self.loc:t("label_description") or "DESCRIPTION") .. ":")
-    table.insert(lines, character.description or "---")
+    local resolved_desc = self:resolveDescriptionForPage(character)
+    table.insert(lines, resolved_desc)
     local body_text = table.concat(lines, "\n")
     
     local linked_enabled = self.ai_helper and self.ai_helper.settings and self.ai_helper.settings.linked_entries_enabled ~= false
-    local related = linked_enabled and self:findRelatedEntities(character.description or "", character.name) or {}
+    local related = linked_enabled and self:findRelatedEntities(resolved_desc or "", character.name) or {}
     local mentions_enabled = self.ai_helper and self.ai_helper.settings and self.ai_helper.settings.mentions_enabled ~= false
     
     if #related > 0 then
@@ -602,7 +625,8 @@ end
 
 function M:showLocationDetails(loc_item)
     local name = loc_item.name or "???"
-    local desc = loc_item.description or ""
+    local desc = self:resolveDescriptionForPage(loc_item)
+    if desc == "---" then desc = "" end
     local body_text = name .. "\n\n" .. desc
     local linked_enabled = self.ai_helper and self.ai_helper.settings and self.ai_helper.settings.linked_entries_enabled ~= false
     local related = linked_enabled and self:findRelatedEntities(desc, name) or {}
@@ -672,7 +696,7 @@ function M:showLocationDetails(loc_item)
     UIManager:show(self.active_details_dialog)
 end
 
-function M:showTermDetails(term)
+function M:showTermDetails(term, opts)
     local name = term.name or "???"
     local lines = { (self.loc:t("label_name") or "NAME") .. ": " .. name }
     if term.aliases and type(term.aliases) == "table" and #term.aliases > 0 then
@@ -698,10 +722,30 @@ function M:showTermDetails(term)
     table.insert(lines, (self.loc:t("label_definition") or "DEFINITION") .. ":")
     table.insert(lines, term.definition or "---")
     
+    if opts and opts.low_confidence then
+        table.insert(lines, "")
+        local warning = self.loc:t("low_conf_match", name)
+            or string.format("Partial match — showing '%s' for your query. Tap below to fetch the exact term.", name)
+        table.insert(lines, warning)
+    end
+
     local body_text = table.concat(lines, "\n")
     local linked_enabled = self.ai_helper and self.ai_helper.settings and self.ai_helper.settings.linked_entries_enabled ~= false
     local related = linked_enabled and self:findRelatedEntities(term.definition or "", name) or {}
     local mentions_enabled = self.ai_helper and self.ai_helper.settings and self.ai_helper.settings.mentions_enabled ~= false
+
+    local function get_relookup_row()
+        return {
+            {
+                text = self.loc:t("relookup_button", opts.original_text:sub(1, 30))
+                    or ("Re-lookup '" .. opts.original_text:sub(1, 30) .. "'"),
+                callback = function()
+                    if self.active_details_dialog then UIManager:close(self.active_details_dialog); self.active_details_dialog = nil end
+                    self:fetchSingleWord(opts.original_text, opts.pos0, opts.pos1)
+                end,
+            }
+        }
+    end
 
     if #related > 0 then
         local buttons = {
@@ -731,26 +775,57 @@ function M:showTermDetails(term)
             }
         }
         if not mentions_enabled then table.remove(buttons[2], 1) end
+        if opts and opts.low_confidence then
+            table.insert(buttons, 1, get_relookup_row())
+        end
         self.active_details_dialog = ButtonDialog:new{ title = body_text, buttons = buttons }
     else
-        if mentions_enabled then
-            self.active_details_dialog = ConfirmBox:new{
-                text = body_text, icon = "info",
-                ok_text = self.loc:t("find_mentions") or "Find Mentions",
-                cancel_text = self.loc:t("close") or "Close",
-                ok_callback = function()
-                    if self.active_details_dialog then UIManager:close(self.active_details_dialog); self.active_details_dialog = nil end
-                    self:showMentionsForEntity(term)
-                end,
-                cancel_callback = function() self.active_details_dialog = nil end,
+        if opts and opts.low_confidence then
+            -- Convert to ButtonDialog to accommodate relookup button
+            local buttons = {
+                get_relookup_row()
             }
+            if mentions_enabled then
+                table.insert(buttons, {
+                    {
+                        text = self.loc:t("find_mentions") or "Find Mentions",
+                        callback = function()
+                            if self.active_details_dialog then UIManager:close(self.active_details_dialog); self.active_details_dialog = nil end
+                            self:showMentionsForEntity(term)
+                        end,
+                    }
+                })
+            end
+            table.insert(buttons, {
+                {
+                    text = self.loc:t("close") or "Close",
+                    callback = function()
+                        if self.active_details_dialog then UIManager:close(self.active_details_dialog) end
+                        self.active_details_dialog = nil
+                    end,
+                }
+            })
+            self.active_details_dialog = ButtonDialog:new{ title = body_text, buttons = buttons }
         else
-            self.active_details_dialog = ConfirmBox:new{
-                text = body_text, icon = "info",
-                ok_text = self.loc:t("close") or "Close",
-                ok_callback = function() self.active_details_dialog = nil end,
-                cancel_callback = function() self.active_details_dialog = nil end,
-            }
+            if mentions_enabled then
+                self.active_details_dialog = ConfirmBox:new{
+                    text = body_text, icon = "info",
+                    ok_text = self.loc:t("find_mentions") or "Find Mentions",
+                    cancel_text = self.loc:t("close") or "Close",
+                    ok_callback = function()
+                        if self.active_details_dialog then UIManager:close(self.active_details_dialog); self.active_details_dialog = nil end
+                        self:showMentionsForEntity(term)
+                    end,
+                    cancel_callback = function() self.active_details_dialog = nil end,
+                }
+            else
+                self.active_details_dialog = ConfirmBox:new{
+                    text = body_text, icon = "info",
+                    ok_text = self.loc:t("close") or "Close",
+                    ok_callback = function() self.active_details_dialog = nil end,
+                    cancel_callback = function() self.active_details_dialog = nil end,
+                }
+            end
         end
     end
     UIManager:show(self.active_details_dialog)
@@ -857,7 +932,7 @@ function M:showBookTypeSettings()
         local function setType(mode)
             local cache = self.cache_manager:loadCache(self.ui.document.file) or {}
             cache.book_mode_override = mode
-            self.cache_manager:saveCache(self.ui.document.file, cache)
+            self.cache_manager:asyncSaveCache(self.ui.document.file, cache)
             self.book_type = (mode == "auto") and nil or mode
             UIManager:show(InfoMessage:new{ text = self.loc:t("book_type_saved") or "Book Type saved!", timeout = 3 })
             UIManager:setDirty(nil, "ui")
@@ -953,6 +1028,67 @@ function M:showMentionsSettings()
         info_dialog = ButtonDialog:new{
             title = self.loc:t("mentions_setting_title") or "Mentions Settings",
             text = self.loc:t("mentions_preference_desc") or "Select your preference for character and location mentions:",
+            buttons = buttons,
+        }
+        UIManager:show(info_dialog)
+    end
+    
+    showSettings()
+end
+
+function M:showAutoDupeCheckSettings()
+    local ButtonDialog = require("ui/widget/buttondialog")
+    local InfoMessage = require("ui/widget/infomessage")
+    local info_dialog
+    
+    local function showSettings()
+        if info_dialog then UIManager:close(info_dialog) end
+        
+        local current_setting = self.ai_helper.settings.auto_dupe_check_enabled ~= false -- default is true
+        local enabled_text = self.loc:t("auto_dupe_check_enabled") or "Enabled"
+        local disabled_text = self.loc:t("auto_dupe_check_disabled") or "Disabled"
+        
+        local buttons = {
+            {
+                {
+                    text = (current_setting and "[✓] " or "[  ] ") .. enabled_text,
+                    callback = function()
+                        self.ai_helper:saveSettings({ auto_dupe_check_enabled = true })
+                        UIManager:setDirty(nil, "ui")
+                        UIManager:nextTick(function() showSettings() end)
+                    end
+                },
+                {
+                    text = ((not current_setting) and "[✓] " or "[  ] ") .. disabled_text,
+                    callback = function()
+                        self.ai_helper:saveSettings({ auto_dupe_check_enabled = false })
+                        UIManager:setDirty(nil, "ui")
+                        UIManager:nextTick(function() showSettings() end)
+                    end
+                }
+            },
+            {
+                {
+                    text = self.loc:t("menu_about") or "About",
+                    callback = function()
+                        UIManager:show(InfoMessage:new{
+                            text = self.loc:t("auto_dupe_check_setting_desc") or "When enabled, X-Ray automatically asks the AI to check for duplicate characters and locations after every data fetch. If duplicates are detected, you will be prompted to review and merge them.\n\nDisabling this will stop all background duplicate scanning. You can still merge duplicates manually via the Characters or Locations menu.\n\nNote: each check uses one AI API call. Users on free-tier or quota-limited plans may prefer to disable this.",
+                            timeout = 30
+                        })
+                    end
+                },
+                {
+                    text = self.loc:t("close") or "Close",
+                    callback = function()
+                        UIManager:close(info_dialog)
+                    end
+                }
+            }
+        }
+        
+        info_dialog = ButtonDialog:new{
+            title = self.loc:t("auto_dupe_check_setting_title") or "AI Duplicate Check",
+            text = self.loc:t("auto_dupe_check_preference_desc") or "Select your preference for automatic AI duplicate detection:",
             buttons = buttons,
         }
         UIManager:show(info_dialog)
@@ -1057,6 +1193,159 @@ function M:showLinkedEntriesSettings()
     showSettings()
 end
 
+function M:showAIFindDuplicatesFlow(list, list_name, entity_label)
+    local InfoMessage = require("ui/widget/infomessage")
+    local ButtonDialog = require("ui/widget/buttondialog")
+
+    if not self.ai_helper or not self.ai_helper:hasApiKey() then
+        UIManager:show(InfoMessage:new{
+            text = self.loc:t("ai_key_required") or "An AI API key is required.",
+            timeout = 4
+        })
+        return
+    end
+
+    local props = self.ui.document:getProps() or {}
+    local title  = props.title  or (self.book_data and self.book_data.book_title) or "Unknown"
+    local author = props.authors or (self.book_data and self.book_data.author)     or "Unknown"
+    local current_page = self.ui:getCurrentPage()
+    local reading_percent = math.floor((current_page / self.ui.document:getPageCount()) * 100)
+    local spoiler_setting = self.ai_helper.settings and self.ai_helper.settings.spoiler_setting or "spoiler_free"
+    if spoiler_setting == "full_book" then reading_percent = 100 end
+
+    local wait_msg = InfoMessage:new{
+        text = self.loc:t("ai_scanning_duplicates") or "AI is scanning for duplicates...",
+        timeout = 120
+    }
+    UIManager:show(wait_msg)
+
+    UIManager:scheduleIn(0.1, function()
+        local pairs_found, err_code, err_msg = self.ai_helper:findDuplicates(
+            title, author, list, entity_label, reading_percent
+        )
+        UIManager:close(wait_msg)
+
+        if not pairs_found then
+            UIManager:show(InfoMessage:new{
+                text = (self.loc:t("ai_error") or "AI Error: ") .. tostring(err_msg),
+                timeout = 4
+            })
+            return
+        end
+
+        if #pairs_found == 0 then
+            UIManager:show(InfoMessage:new{
+                text = self.loc:t("no_duplicates_found") or "No duplicates found.",
+                timeout = 3
+            })
+            return
+        end
+
+        -- Walk through pairs one at a time
+        local pair_idx = 1
+        local merge_count = 0
+
+        local function saveAndRefresh()
+            if merge_count == 0 then return end
+            if not self.cache_manager then
+                self.cache_manager = require(plugin_path .. "xray_cachemanager"):new()
+            end
+            local cache = self.cache_manager:loadCache(self.ui.document.file) or {}
+            if list_name == "characters" then
+                cache.characters = list
+            elseif list_name == "locations" then
+                cache.locations = list
+            end
+            self.cache_manager:asyncSaveCache(self.ui.document.file, cache)
+            -- Clear normalized lookup caches
+            for _, it in ipairs(list) do
+                it._norm_name = nil
+                it._norm_aliases = nil
+            end
+        end
+
+        local function processNextPair()
+            if pair_idx > #pairs_found then
+                saveAndRefresh()
+                local msg = merge_count > 0
+                    and string.format(self.loc:t("ai_merged_n") or "Merged %d pair(s).", merge_count)
+                    or  (self.loc:t("no_merges_performed") or "No merges performed.")
+                UIManager:show(InfoMessage:new{ text = msg, timeout = 3 })
+                if list_name == "characters" then self:showCharacters()
+                elseif list_name == "locations" then self:showLocations() end
+                return
+            end
+
+            local pair = pairs_found[pair_idx]
+            pair_idx = pair_idx + 1
+
+            -- Validate both entries still exist (earlier merge may have removed one)
+            local primary_item, secondary_item
+            for _, it in ipairs(list) do
+                if it.name and it.name:lower() == (pair.primary or ""):lower() then
+                    primary_item = it
+                end
+                if it.name and it.name:lower() == (pair.secondary or ""):lower() then
+                    secondary_item = it
+                end
+            end
+
+            if not primary_item or not secondary_item then
+                processNextPair()  -- skip silently
+                return
+            end
+
+            local confirm_text = string.format(
+                "%s\n\nKEEP:   %s\nREMOVE: %s\n\n%s: %s",
+                self.loc:t("ai_merge_confirm_title") or "AI Duplicate Detected",
+                pair.primary, pair.secondary,
+                self.loc:t("reason") or "Reason",
+                pair.reason or "Similar entries"
+            )
+
+            local confirm_dialog
+            confirm_dialog = ButtonDialog:new{
+                title = confirm_text,
+                buttons = {{
+                    {
+                        text = self.loc:t("merge_button") or "Merge",
+                        callback = function()
+                            UIManager:close(confirm_dialog)
+                            local ai_desc = nil
+                            local p_desc = primary_item.description or primary_item.biography
+                            local s_desc = secondary_item.description or secondary_item.biography
+                            if p_desc and s_desc then
+                                ai_desc = self.ai_helper:mergeDescriptionsWithAI(p_desc, s_desc)
+                            end
+                            self:mergeEntries(list, pair.primary, pair.secondary, ai_desc)
+                            merge_count = merge_count + 1
+                            processNextPair()
+                        end
+                    },
+                    {
+                        text = self.loc:t("skip") or "Skip",
+                        callback = function()
+                            UIManager:close(confirm_dialog)
+                            processNextPair()
+                        end
+                    },
+                    {
+                        text = self.loc:t("stop") or "Stop",
+                        callback = function()
+                            UIManager:close(confirm_dialog)
+                            pair_idx = #pairs_found + 1
+                            processNextPair()
+                        end
+                    }
+                }}
+            }
+            UIManager:show(confirm_dialog)
+        end
+
+        processNextPair()
+    end)
+end
+
 function M:showMergeFlow(list, list_name)
     local ButtonDialog = require("ui/widget/buttondialog")
     local ConfirmBox = require("ui/widget/confirmbox")
@@ -1111,7 +1400,7 @@ function M:showMergeFlow(list, list_name)
                                         elseif list_name == "locations" then
                                             cache.locations = list
                                         end
-                                        self.cache_manager:saveCache(self.ui.document.file, cache)
+                                        self.cache_manager:asyncSaveCache(self.ui.document.file, cache)
                                         
                                         -- Clear normalized lookup caches so the LookupManager rebuilds them
                                         for _, it in ipairs(list) do
@@ -1198,28 +1487,50 @@ function M:showAutoUpdateSettings()
         if info_dialog then UIManager:close(info_dialog) end
         local is_enabled = self.auto_fetch_enabled
         local current_cooldown = self.ai_helper.settings and self.ai_helper.settings.auto_fetch_cooldown or 300
+        local page_interval = self.ai_helper.settings and self.ai_helper.settings.auto_fetch_page_interval
         
         info_dialog = ButtonDialog:new{
             title = (self.loc:t("menu_auto_update_frequency") or "Auto X-Ray Settings") .. "\n\n" .. (self.loc:t("auto_update_freq_label") or "Background fetching frequency:"),
             buttons = {
                 {
                     {
-                        text = (not is_enabled and "[✓] " or "[  ] ") .. (self.loc:t("auto_update_disabled") or "Disabled"),
+                        text = (is_enabled and page_interval ~= nil and page_interval > 0 and "[✓] " or "[  ] ") .. (self.loc:t("auto_update_ultra", page_interval or 25) or ("Ultra: checks every " .. (page_interval or 25) .. " pages")),
                         align = "left",
                         callback = function()
-                            self.auto_fetch_enabled = false
-                            self.ai_helper:saveSettings({ auto_fetch_on_chapter = false })
-                            UIManager:nextTick(function() showSettings() end)
+                            local SpinWidget = require("ui/widget/spinwidget")
+                            local spin_dialog
+                            spin_dialog = SpinWidget:new{
+                                title_text = self.loc:t("auto_fetch_page_interval_prompt") or "Page Interval",
+                                value = page_interval or 25,
+                                value_min = 5,
+                                value_max = 200,
+                                value_step = 5,
+                                callback = function(spin)
+                                    local chosen = spin.value
+                                    self.auto_fetch_enabled = true
+                                    self.ai_helper:saveSettings({
+                                        auto_fetch_on_chapter = true,
+                                        auto_fetch_cooldown = 0,
+                                        auto_fetch_page_interval = chosen
+                                    })
+                                    UIManager:close(spin_dialog)
+                                    UIManager:nextTick(function() showSettings() end)
+                                end,
+                                cancel_callback = function()
+                                    UIManager:close(spin_dialog)
+                                end
+                            }
+                            UIManager:show(spin_dialog)
                         end
                     }
                 },
                 {
                     {
-                        text = (is_enabled and current_cooldown == 0 and "[✓] " or "[  ] ") .. (self.loc:t("auto_update_aggressive") or "Aggressive: checks every new chapter"),
+                        text = (is_enabled and page_interval == nil and current_cooldown == 0 and "[✓] " or "[  ] ") .. (self.loc:t("auto_update_aggressive") or "Aggressive: checks every new chapter"),
                         align = "left",
                         callback = function()
                             self.auto_fetch_enabled = true
-                            self.ai_helper:saveSettings({ auto_fetch_on_chapter = true, auto_fetch_cooldown = 0 })
+                            self.ai_helper:saveSettings({ auto_fetch_on_chapter = true, auto_fetch_cooldown = 0, auto_fetch_page_interval = nil })
                             UIManager:nextTick(function() showSettings() end)
                         end
                     }
@@ -1230,7 +1541,7 @@ function M:showAutoUpdateSettings()
                         align = "left",
                         callback = function()
                             self.auto_fetch_enabled = true
-                            self.ai_helper:saveSettings({ auto_fetch_on_chapter = true, auto_fetch_cooldown = 300 })
+                            self.ai_helper:saveSettings({ auto_fetch_on_chapter = true, auto_fetch_cooldown = 300, auto_fetch_page_interval = nil })
                             UIManager:nextTick(function() showSettings() end)
                         end
                     }
@@ -1241,7 +1552,7 @@ function M:showAutoUpdateSettings()
                         align = "left",
                         callback = function()
                             self.auto_fetch_enabled = true
-                            self.ai_helper:saveSettings({ auto_fetch_on_chapter = true, auto_fetch_cooldown = 900 })
+                            self.ai_helper:saveSettings({ auto_fetch_on_chapter = true, auto_fetch_cooldown = 900, auto_fetch_page_interval = nil })
                             UIManager:nextTick(function() showSettings() end)
                         end
                     }
@@ -1252,7 +1563,18 @@ function M:showAutoUpdateSettings()
                         align = "left",
                         callback = function()
                             self.auto_fetch_enabled = true
-                            self.ai_helper:saveSettings({ auto_fetch_on_chapter = true, auto_fetch_cooldown = 1800 })
+                            self.ai_helper:saveSettings({ auto_fetch_on_chapter = true, auto_fetch_cooldown = 1800, auto_fetch_page_interval = nil })
+                            UIManager:nextTick(function() showSettings() end)
+                        end
+                    }
+                },
+                {
+                    {
+                        text = (not is_enabled and "[✓] " or "[  ] ") .. (self.loc:t("auto_update_disabled") or "Disabled"),
+                        align = "left",
+                        callback = function()
+                            self.auto_fetch_enabled = false
+                            self.ai_helper:saveSettings({ auto_fetch_on_chapter = false, auto_fetch_page_interval = nil })
                             UIManager:nextTick(function() showSettings() end)
                         end
                     }
@@ -1262,7 +1584,7 @@ function M:showAutoUpdateSettings()
                         text = self.loc:t("menu_about") or "About",
                         callback = function()
                             UIManager:show(InfoMessage:new{
-                                text = self.loc:t("auto_update_freq_about") or "Auto-update checks for new chapter data in the background as you read.\n\nLIMITS & PERFORMANCE\nFrequent background requests can drain BATTERY LIFE and may hit AI PROVIDER RATE LIMITS.\n\nMODES\n• Disabled: No background requests\n• Aggressive: Checks every time you enter a new chapter\n• Balanced: Checks at most every 5 minutes (recommended)\n• Economical: Checks at most every 15 minutes\n• Sparse: Checks at most every 30 minutes\n\nNote: skipped chapters will be included in the next update.",
+                                text = self.loc:t("auto_update_freq_about") or "Auto-update checks for new chapter data in the background as you read.\n\nLIMITS & PERFORMANCE\nFrequent background requests can drain BATTERY LIFE and may hit AI PROVIDER RATE LIMITS.\n\nMODES\n• Ultra: Checks every N pages you configure (mid-chapter)\n• Aggressive: Checks every time you enter a new chapter\n• Balanced: Checks at most every 5 minutes (recommended)\n• Economical: Checks at most every 15 minutes\n• Sparse: Checks at most every 30 minutes\n• Disabled: No background requests\n\nNote: skipped chapters will be included in the next update.",
                                 timeout = 120
                             })
                         end
@@ -1507,6 +1829,27 @@ function M:showLocations()
         end,
     }
     UIManager:show(self.loc_menu)
+
+    UIManager:scheduleIn(0.3, function()
+        if self.pending_duplicate_review and self.pending_duplicate_review.locations then
+            local pairs = self.pending_duplicate_review.locations
+            self.pending_duplicate_review.locations = nil
+            local ConfirmBox = require("ui/widget/confirmbox")
+            UIManager:show(ConfirmBox:new{
+                text = string.format(
+                    self.loc:t("pending_duplicates_prompt") or
+                    "AI found %d possible duplicate location(s) from the last fetch. Review now?",
+                    #pairs
+                ),
+                ok_text     = self.loc:t("review") or "Review",
+                cancel_text = self.loc:t("later")  or "Later",
+                ok_callback = function()
+                    self:showAIFindDuplicatesFlow(self.locations, "locations",
+                        self.loc:t("entity_label_locations") or "locations")
+                end,
+            })
+        end
+    end)
 end
 
 function M:showAbout()
@@ -1683,7 +2026,8 @@ end
 
 function M:showHistoricalFigureDetails(fig)
     local name = fig.name or "???"
-    local bio = fig.biography or (self.loc:t("msg_no_bio") or "No biography available.")
+    local bio = self:resolveDescriptionForPage(fig)
+    if bio == "---" then bio = self.loc:t("msg_no_bio") or "No biography available." end
     local body_text = name .. "\n\n" .. bio
     local linked_enabled = self.ai_helper and self.ai_helper.settings and self.ai_helper.settings.linked_entries_enabled ~= false
     local related = linked_enabled and self:findRelatedEntities(bio, name) or {}
@@ -2496,7 +2840,7 @@ function M:checkSeriesContext()
                         end
                         local cache = self.cache_manager:loadCache(self.ui.document.file) or {}
                         cache.series_context_dismissed = true
-                        self.cache_manager:saveCache(self.ui.document.file, cache)
+                        self.cache_manager:asyncSaveCache(self.ui.document.file, cache)
                         self.book_data = cache
                         local disabled_msg = self.loc:t("series_disabled_msg") or "Auto-prompt disabled for this book. You can manually fetch recap from X-Ray menu."
                         UIManager:show(InfoMessage:new{
@@ -2509,6 +2853,40 @@ function M:checkSeriesContext()
         }
     }
     UIManager:show(confirm)
+end
+
+function M:resolveDescriptionForPage(entity, current_page)
+    if not entity then return "---" end
+    local desc_key = entity.biography and "biography" or "description"
+    
+    -- If there's no history table, return the default description/biography
+    if not entity.history or #entity.history == 0 then
+        return entity[desc_key] or "---"
+    end
+    
+    -- Default current_page fallback
+    current_page = current_page or self.last_pageno or (self.ui and self.ui:getCurrentPage()) or 999999
+    
+    -- Traverse history and find the latest entry where entry.page <= current_page
+    local best_entry = nil
+    for _, entry in ipairs(entity.history) do
+        if entry.page and entry.page <= current_page then
+            if not best_entry or entry.page > best_entry.page then
+                best_entry = entry
+            end
+        end
+    end
+    
+    if best_entry then
+        return best_entry[desc_key] or "---"
+    end
+    
+    -- Fallback to the first history entry if we're somehow before any recorded history page
+    if #entity.history > 0 then
+        return entity.history[1][desc_key] or "---"
+    end
+    
+    return entity[desc_key] or "---"
 end
 
 return M

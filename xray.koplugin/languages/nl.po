@@ -8,11 +8,41 @@ msgstr ""
 msgid "about"
 msgstr "Over"
 
+msgid "ai_error"
+msgstr "AI Error: "
+
 msgid "ai_fetch_complete"
 msgstr "Succesvol opgehaald van %s!\n\nBoek: %s\nAuteur: %s\n\nPersonages: %d\nLocaties: %d\nThema's: %d\nChronologische Gebeurtenissen: %d\nHistorische Figuren: %d\n\n%s\n\nSAMENVATTING:\n%s"
 
 msgid "ai_fetch_complete_msg"
 msgstr "AI Ophalen Voltooid!"
+
+msgid "ai_key_required"
+msgstr "An AI API key is required."
+
+msgid "ai_merge_confirm_title"
+msgstr "AI Duplicate Detected"
+
+msgid "ai_merged_n"
+msgstr "Merged %d pair(s) successfully."
+
+msgid "ai_scanning_duplicates"
+msgstr "AI is scanning for duplicates..."
+
+msgid "auto_dupe_check_disabled"
+msgstr "Uitgeschakeld"
+
+msgid "auto_dupe_check_enabled"
+msgstr "Ingeschakeld"
+
+msgid "auto_dupe_check_preference_desc"
+msgstr "Selecteer uw voorkeur voor automatische IA-duplicaatdetectie:"
+
+msgid "auto_dupe_check_setting_desc"
+msgstr "Indien ingeschakeld, vraagt X-Ray de IA automatisch om te controleren op dubbele personages en locaties na elke gegevensophaling. Als er duplicaten worden gedetecteerd, wordt u gevraagd deze te controleren en samen te voegen.\n\nAls u dit uitschakelt, stopt het scannen op duplicaten in de achtergrond. U kunt duplicaten nog steeds handmatig samenvoegen via het menu Personages of Locaties.\n\nOpmerking: elke controle maakt gebruik van één IA-API-aanroep. Gebruikers met een gratis abonnement of een beperkt quotum willen dit mogelijk uitschakelen."
+
+msgid "auto_dupe_check_setting_title"
+msgstr "Duplicaatcontrole"
 
 msgid "auto_update_aggressive"
 msgstr "Agressief: controleert elk nieuw hoofdstuk"
@@ -27,7 +57,7 @@ msgid "auto_update_economical"
 msgstr "Zuinig: controleert maximaal elke 15 min"
 
 msgid "auto_update_freq_about"
-msgstr "Automatisch bijwerken controleert op de achtergrond naar nieuwe hoofdstukinformatie terwijl u leest.\n\nLIMIETEN & PRESTATIES\nFrequente achtergrondaanzeken kunnen de BATTERIJSDUUR verkorten en kunnen AI-PROVIDER RATE-LIMIETEN overschrijden (vooral bij Pro-modellen).\n\nMODI\n• Uitgeschakeld: Geen achtergrondaanzeken\n• Agressief: Controleert elke keer als u een nieuw hoofdstuk binnengaat\n• Gebalanceerd: Controleert maximaal elke 5 minuten (aanbevolen)\n• Zuinig: Controleert maximaal elke 15 minuten\n• Sparing: Controleert maximaal elke 30 minuten\n\nOpmerking: Als een hoofdstuk wordt overgeslagen vanwege frequentielimieten, zal X-Ray dit automatisch opnemen in de volgende achtergrondaanzek."
+msgstr "Automatisch bijwerken controleert op de achtergrond naar nieuwe hoofdstukinformatie terwijl u leest.\n\nLIMIETEN & PRESTATIES\nFrequente achtergrondaanzeken kunnen de BATTERIJSDUUR verkorten en kunnen AI-PROVIDER RATE-LIMIETEN overschrijden (vooral bij Pro-modellen).\n\nMODI\n• Ultra: Controleert elke door u ingestelde N pagina's (midden in het hoofdstuk)\n• Agressief: Controleert elke keer als u een nieuw hoofdstuk binnengaat\n• Gebalanceerd: Controleert maximaal elke 5 minuten (aanbevolen)\n• Zuinig: Controleert maximaal elke 15 minuten\n• Sparing: Controleert maximaal elke 30 minuten\n• Uitgeschakeld: Geen achtergrondaanzeken\n\nOpmerking: Als een hoofdstuk wordt overgeslagen vanwege frequentielimieten, zal X-Ray dit automatisch opnemen in de volgende achtergrondaanzek."
 
 msgid "auto_update_freq_label"
 msgstr "Frequentie ophalen achtergrond:"
@@ -178,6 +208,12 @@ msgstr "Zeer gedetailleerd"
 
 msgid "dont_ask_again"
 msgstr "Niet opnieuw vragen"
+
+msgid "entity_label_characters"
+msgstr "characters"
+
+msgid "entity_label_locations"
+msgstr "locations"
 
 msgid "entity_not_found"
 msgstr "'%s' is niet gevonden als personage of locatie."
@@ -335,6 +371,9 @@ msgstr "Logs gewist!"
 msgid "looking_up_msg"
 msgstr "Opzoeken van '%s'..."
 
+msgid "low_conf_match"
+msgstr "Partial match — showing '%s' for your query. Tap below to fetch the exact term."
+
 msgid "mention_dismiss_btn"
 msgstr "✕"
 
@@ -428,6 +467,9 @@ msgstr "Meer termen ophalen"
 msgid "menu_fetch_series_context"
 msgstr "Seriecontext ophalen / vernieuwen"
 
+msgid "menu_frequency"
+msgstr "Frequentie"
+
 msgid "menu_historical_figures"
 msgstr "Historische figuren"
 
@@ -481,6 +523,9 @@ msgstr "Instellingen X-Ray modus"
 
 msgid "merge_back"
 msgstr "← Terug"
+
+msgid "merge_button"
+msgstr "Merge"
 
 msgid "merge_confirm"
 msgstr "Merge %s in %s? De secundaire invoer wordt verwijderd en de aliassen worden samengevoegd."
@@ -545,11 +590,17 @@ msgstr "Nog geen personagegegevens.\n\nGebruik eerst 'X-Ray-gegevens ophalen'."
 msgid "no_data_prompt"
 msgstr "Geen X-Ray-gegevens gevonden voor dit boek. Wilt u deze nu ophalen via AI?"
 
+msgid "no_duplicates_found"
+msgstr "No duplicates found."
+
 msgid "no_historical_data"
 msgstr "Nog geen gegevens over historische figuren.\n\nGebruik eerst 'X-Ray-gegevens ophalen'.\n\nAI zal echte historische\nfiguren detecteren die in het boek worden genoemd."
 
 msgid "no_location_data"
 msgstr "Nog geen locatiegegevens. Gebruik eerst 'X-Ray-gegevens ophalen'."
+
+msgid "no_merges_performed"
+msgstr "No merges were performed."
 
 msgid "no_terms_data"
 msgstr "Nog geen termengegevens. Gebruik eerst 'X-Ray-gegevens ophalen'."
@@ -563,11 +614,17 @@ msgstr "OK"
 msgid "path"
 msgstr "plugins/xray.koplugin"
 
+msgid "pending_duplicates_prompt"
+msgstr "AI found %d possible duplicate(s) from the last fetch. Review now?"
+
 msgid "plugin_description"
 msgstr "Transformeer uw leeservaring met AI-gestuurde boekanalyse, net als Amazon Kindle X-Ray!"
 
 msgid "quick_menu_title"
 msgstr "X-Ray Snelmenu"
+
+msgid "reason"
+msgstr "Reason"
 
 msgid "reasoning_about"
 msgstr "Regelt de 'denkdiepte' voor redeneermodellen:\n\n• Niet ingesteld: Geen specifieke instructie verzonden; model gebruikt zijn interne standaardwaarden.\n• Laag: Snelle, zuinige extractie voor eenvoudige boeken.\n• Medium: Gebalanceerde diepte voor de meeste verhalen.\n• Hoog: Gedetailleerde analyse voor complexe relatienetwerken.\n\nVan toepassing op: GPT-5.x (o1/o3/gpt-5), Claude (sonnet/opus/haiku), en Gemini 2.5+.\n\nOpmerking: DeepSeek V4 redeneert inherent — deze instelling heeft er geen invloed op."
@@ -583,6 +640,12 @@ msgstr "Medium"
 
 msgid "reasoning_unset"
 msgstr "Niet ingesteld (Standaard)"
+
+msgid "relookup_button"
+msgstr "Re-lookup '%s'"
+
+msgid "review"
+msgstr "Review"
 
 msgid "save"
 msgstr "Opslaan"
@@ -629,6 +692,9 @@ msgstr "── Eerdere boeken ──"
 msgid "series_prior_label"
 msgstr "[Eerder]"
 
+msgid "skip"
+msgstr "Skip"
+
 msgid "spoiler_free_about"
 msgstr "Spoiler-vrije modus beperkt de AI-extractie tot de pagina's die u al heeft gelezen (tot uw huidige pagina), waardoor spoilers uit toekomstige hoofdstukken worden voorkomen.\n\nVolledig boek modus analyseert het hele boek, wat spoilers kan bevatten."
 
@@ -643,6 +709,9 @@ msgstr "Selecteer uw spoilervoorkeur voor X-Ray-gegevens:"
 
 msgid "spoiler_preference_title"
 msgstr "Spoilervoorkeur"
+
+msgid "stop"
+msgstr "Stop"
 
 msgid "term_not_found"
 msgstr "Geen term gevonden die overeenkomt met '%s'"
@@ -728,3 +797,9 @@ msgstr "Voegt een 'X-Ray'-knop toe aan woordenboek- en selectiemenu's voor direc
 msgid "yes"
 msgstr "Ja"
 
+
+msgid "auto_update_ultra"
+msgstr "Ultra: controleert elke %d pagina's"
+
+msgid "auto_fetch_page_interval_prompt"
+msgstr "Pagina-interval"

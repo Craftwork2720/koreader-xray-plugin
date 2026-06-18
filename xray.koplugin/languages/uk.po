@@ -8,11 +8,41 @@ msgstr ""
 msgid "about"
 msgstr "Про програму"
 
+msgid "ai_error"
+msgstr "AI Error: "
+
 msgid "ai_fetch_complete"
 msgstr "Успішно отримано від %s!\n\nКнига: %s\nАвтор: %s\n\nПерсонажі: %d\nЛокації: %d\nТеми: %d\nПодії хронології: %d\nІсторичні постаті: %d\n\n%s\n\nОГЛЯД:\n%s"
 
 msgid "ai_fetch_complete_msg"
 msgstr "Отримання даних ШІ завершено!"
+
+msgid "ai_key_required"
+msgstr "An AI API key is required."
+
+msgid "ai_merge_confirm_title"
+msgstr "AI Duplicate Detected"
+
+msgid "ai_merged_n"
+msgstr "Merged %d pair(s) successfully."
+
+msgid "ai_scanning_duplicates"
+msgstr "AI is scanning for duplicates..."
+
+msgid "auto_dupe_check_disabled"
+msgstr "Вимкнено"
+
+msgid "auto_dupe_check_enabled"
+msgstr "Увімкнено"
+
+msgid "auto_dupe_check_preference_desc"
+msgstr "Виберіть налаштування для автоматичного виявлення дублікатів ШІ:"
+
+msgid "auto_dupe_check_setting_desc"
+msgstr "Якщо увімкнено, X-Ray автоматично просить ШІ перевірити наявність дублікатів персонажів та локацій після кожного отримання даних. Якщо дублікати будуть виявлені, вам буде запропоновано переглянути та об'єднати їх.\n\nВимкнення цієї опції зупинить фонове сканування дублікатів. Ви все ще можете об'єднувати дублікати вручную через меню Персонажів або Локацій.\n\nПримітка: кожна перевірка використовує один запит до API ШІ. Користувачі безкоштовних тарифних планів або з лімітом запитів можуть віддати перевагу вимкненню цієї опції."
+
+msgid "auto_dupe_check_setting_title"
+msgstr "Перевірка дублікатів"
 
 msgid "auto_update_aggressive"
 msgstr "Агресивний: перевірка в кожному розділі"
@@ -27,7 +57,7 @@ msgid "auto_update_economical"
 msgstr "Економний: не частіше ніж раз на 15 хв"
 
 msgid "auto_update_freq_about"
-msgstr "Автооновлення перевіряє наявність нових даних про розділи у фоновому режимі під час читання.\n\nЛІМІТИ ТА ПРОДУКТИВНІСТЬ\nЧасті фонові запити можуть розряджати АКУМУЛЯТОР і призводити до досягнення ЛІМІТІВ API ПРОВАЙДЕРА ШІ (особливо на Pro-моделях).\n\nРЕЖИМИ\n• Вимкнено: фонові запити не виконуються\n• Агресивний: перевірка під час входу в кожен новий розділ\n• Збалансований: перевірка не частіше ніж раз на 5 хвилин (рекомендовано)\n• Економний: перевірка не частіше ніж раз на 15 хвилин\n• Рідкісний: перевірка не частіше ніж раз на 30 хвилин\n\nПримітка: якщо розділ було пропущено через обмеження частоти, X-Ray автоматично включить його в наступне фонове отримання."
+msgstr "Автооновлення перевіряє наявність нових даних про розділи у фоновому режимі під час читання.\n\nЛІМІТИ ТА ПРОДУКТИВНІСТЬ\nЧасті фонові запити можуть розряджати АКУМУЛЯТОР і призводити до досягнення ЛІМІТІВ API ПРОВАЙДЕРА ШІ (особливо на Pro-моделях).\n\nРЕЖИМИ\n• Ультра: Перевіряє кожні N сторінок, які ви налаштували (всередині розділу)\n• Агресивний: перевірка під час входу в кожен новий розділ\n• Збалансований: перевірка не частіше ніж раз на 5 хвилин (рекомендовано)\n• Економний: перевірка не частіше ніж раз на 15 хвилин\n• Рідкісний: перевірка не частіше ніж раз на 30 хвилин\n• Вимкнено: фонові запити не виконуються\n\nПримітка: якщо розділ було пропущено через обмеження частоти, X-Ray автоматично включить його в наступне фонове отримання."
 
 msgid "auto_update_freq_label"
 msgstr "Частота фонового отримання:"
@@ -66,12 +96,7 @@ msgid "book_mode_saved"
 msgstr "Режим книги збережено!"
 
 msgid "book_type_about"
-msgstr "Тип книги визначає, яка стратегія AI-екстракції використовується та які функції доступні.
-
-- Художня література: зосереджено на оповіді, персонажах та хронології сюжету.
-- Науково-популярна література: зосереджено на термінах, поняттях та історичних особах.
-
-'Автовизначення' дозволить AI вирішити після першого завантаження."
+msgstr "The Book Type determines which AI extraction strategy is used and which features are available.\n\n- Fiction: Focuses on narrative, characters, and plot timeline.\n- Non-Fiction: Focuses on terms, concepts, and historical figures.\n\n'Auto-Detect' will let the AI decide after the first fetch."
 
 msgid "book_type_auto"
 msgstr "Автовизначення"
@@ -158,49 +183,16 @@ msgid "custom_api_saved"
 msgstr "Конфігурацію Custom API %d збережено."
 
 msgid "desc_len_about_chars"
-msgstr "ОПИСИ ПЕРСОНАЖІВ
-
-• Коротко (~80 символів): Ім'я, роль та стисла примітка.
-• Стандартно (~200 символів): Стандартний аналіз.
-• Детально (~350 символів): Глибоке дослідження персонажа з рисами та мотивацією.
-• Дуже детально (~500 символів): Детальний аналіз.
-
-КОМПРОМІС
-Довші описи → менше персонажів, отриманих під час початкового/повного завантаження. Наступні запуски 'Завантажити ще' залишаються без змін."
+msgstr "CHARACTER DESCRIPTIONS\n\n• Short (~80 chars): Name, role, and a brief note.\n• Default (~200 chars): Standard analysis.\n• Detailed (~350 chars): Rich character study with traits and motivations.\n• Very Detailed (~500 chars): Deep analysis.\n\nTRADE-OFF\nLonger descriptions → fewer characters returned during initial/full fetches. Subsequent 'Fetch More' runs are unaffected."
 
 msgid "desc_len_about_hist"
-msgstr "БІОГРАФІЇ ІСТОРИЧНИХ ОСІБ
-
-• Коротко (~50 символів): Ім'я та основна роль.
-• Стандартно (~100 символів): Стандартна біографія.
-• Детально (~200 символів): Життя, значення та контекст книги.
-• Дуже детально (~300 символів): Повна біографія.
-
-КОМПРОМІС
-Довші біографії → менше історичних осіб, отриманих під час початкового/повного завантаження."
+msgstr "HISTORICAL FIGURE BIOGRAPHIES\n\n• Short (~50 chars): Name and primary role.\n• Default (~100 chars): Standard biography.\n• Detailed (~200 chars): Life, significance, and book context.\n• Very Detailed (~300 chars): Comprehensive biography.\n\nTRADE-OFF\nLonger biographies → fewer historical figures returned during initial/full fetches."
 
 msgid "desc_len_about_locs"
-msgstr "ОПИСИ МІСЦЬ
-
-• Коротко (~50 символів): Назва місця та контекст в один рядок.
-• Стандартно (~100 символів): Стандартний опис.
-• Детально (~200 символів): Атмосфера, значення та події.
-• Дуже детально (~300 символів): Повний опис.
-
-КОМПРОМІС
-Довші описи → менше місць, отриманих під час початкового/повного завантаження."
+msgstr "LOCATION DESCRIPTIONS\n\n• Short (~50 chars): Place name and one-line context.\n• Default (~100 chars): Standard description.\n• Detailed (~200 chars): Atmosphere, significance, and events.\n• Very Detailed (~300 chars): Full description.\n\nTRADE-OFF\nLonger descriptions → fewer locations returned during initial/full fetches."
 
 msgid "desc_len_about_timeline"
-msgstr "ХРОНОЛОГІЯ — ОДНА ПОДІЯ НА РОЗДІЛ (завжди)
-
-Хронологія завжди містить рівно один запис на розділ. Це налаштування впливає лише на обсяг деталей у кожному підсумку.
-
-• Коротко (~50 символів): Стислий підсумок у фразі.
-• Стандартно (~80 символів): Стандартний підсумок.
-• Детально (~150 символів): Включає контекст і наслідки.
-• Дуже детально (~200 символів): Повний опис оповіді.
-
-Для хронології немає компромісу щодо кількості записів."
+msgstr "TIMELINE — ONE EVENT PER CHAPTER (always)\n\nTimeline always has exactly one entry per chapter. This setting only affects how much detail is included in each summary.\n\n• Short (~50 chars): Brief one-phrase summary.\n• Default (~80 chars): Standard summary.\n• Detailed (~150 chars): Includes context and consequences.\n• Very Detailed (~200 chars): Full narrative description.\n\nThere is no count trade-off for the timeline."
 
 msgid "desc_len_default"
 msgstr "Стандартно"
@@ -216,6 +208,12 @@ msgstr "Дуже детально"
 
 msgid "dont_ask_again"
 msgstr "Більше не запитувати для цієї книги"
+
+msgid "entity_label_characters"
+msgstr "characters"
+
+msgid "entity_label_locations"
+msgstr "locations"
 
 msgid "entity_not_found"
 msgstr "'%s' не знайдено як персонаж або місце."
@@ -373,6 +371,9 @@ msgstr "Логи очищено!"
 msgid "looking_up_msg"
 msgstr "Пошук '%s'..."
 
+msgid "low_conf_match"
+msgstr "Partial match — showing '%s' for your query. Tap below to fetch the exact term."
+
 msgid "mention_dismiss_btn"
 msgstr "✕"
 
@@ -466,6 +467,9 @@ msgstr "Отримати більше термінів"
 msgid "menu_fetch_series_context"
 msgstr "Отримати / Оновити контекст серії"
 
+msgid "menu_frequency"
+msgstr "Частота"
+
 msgid "menu_historical_figures"
 msgstr "Історичні постаті"
 
@@ -519,6 +523,9 @@ msgstr "Налаштування режиму X-Ray"
 
 msgid "merge_back"
 msgstr "← Back"
+
+msgid "merge_button"
+msgstr "Merge"
 
 msgid "merge_confirm"
 msgstr "Об'єднати %s з %s? Другий запис буде видалено, а його псевдоніми поглинуто."
@@ -583,11 +590,17 @@ msgstr "Даних про персонажів поки немає.\n\nСпоч�
 msgid "no_data_prompt"
 msgstr "Дані X-Ray для цієї книги не знайдено. Бажаєте отримати їх через ШІ зараз?"
 
+msgid "no_duplicates_found"
+msgstr "No duplicates found."
+
 msgid "no_historical_data"
 msgstr "Даних про історичні постаті поки немає.\n\nСпочатку скористайтеся 'Отримати дані X-Ray'.\n\nШІ виявить реальних історичних постатей, згаданих у книзі."
 
 msgid "no_location_data"
 msgstr "Даних про локації поки немає. Спочатку скористайтеся 'Отримати дані X-Ray'."
+
+msgid "no_merges_performed"
+msgstr "No merges were performed."
 
 msgid "no_terms_data"
 msgstr "Дані термінів ще відсутні. Будь ласка, спочатку скористайтеся 'Fetch X-Ray Data'."
@@ -601,11 +614,17 @@ msgstr "ОК"
 msgid "path"
 msgstr "plugins/xray.koplugin"
 
+msgid "pending_duplicates_prompt"
+msgstr "AI found %d possible duplicate(s) from the last fetch. Review now?"
+
 msgid "plugin_description"
 msgstr "Перетворіть свій досвід читання за допомогою аналізу книг на основі ШІ, як в Amazon Kindle X-Ray!"
 
 msgid "quick_menu_title"
 msgstr "Швидке меню X-Ray"
+
+msgid "reason"
+msgstr "Reason"
 
 msgid "reasoning_about"
 msgstr "Controls 'thinking' depth for reasoning models:\n\n• Unset: No specific instruction sent; model uses its internal defaults.\n• Low: Fast, economical extraction for simple books.\n• Medium: Balanced depth for most narratives.\n• High: Detailed analysis for complex character webs.\n\nApplies to: GPT-5.x, DeepSeek Reasoner, Claude 4.5+ (extended thinking), and Gemini 2.5+."
@@ -621,6 +640,12 @@ msgstr "Середній"
 
 msgid "reasoning_unset"
 msgstr "Не встановлено (За замовчуванням)"
+
+msgid "relookup_button"
+msgstr "Re-lookup '%s'"
+
+msgid "review"
+msgstr "Review"
 
 msgid "save"
 msgstr "Зберегти"
@@ -650,9 +675,7 @@ msgid "series_context_loaded"
 msgstr "Контекст серії завантажено (%d попередніх книг)."
 
 msgid "series_context_prompt_text"
-msgstr "Схоже, це книга %d із '%s'. Завантажити короткий зміст попередніх %d книг(и)?
-
-(Ви можете вимкнути це в Налаштуваннях → Series Context)"
+msgstr "This appears to be Book %d of '%s'. Load a recap of the previous %d book(s)?\n\n(You can disable this in Settings → Series Context)"
 
 msgid "series_context_prompt_title"
 msgstr "Серію виявлено"
@@ -669,6 +692,9 @@ msgstr "── Prior Books ──"
 msgid "series_prior_label"
 msgstr "[Попередні]"
 
+msgid "skip"
+msgstr "Skip"
+
 msgid "spoiler_free_about"
 msgstr "Режим без спойлерів обмежує аналіз ШІ сторінками, які ви вже прочитали (до вашої поточної сторінки), запобігаючи спойлерам із майбутніх розділів.\n\nРежим усієї книги аналізує всю книгу цілком, що може містити спойлери."
 
@@ -683,6 +709,9 @@ msgstr "Виберіть налаштування спойлерів для да
 
 msgid "spoiler_preference_title"
 msgstr "Налаштування спойлерів"
+
+msgid "stop"
+msgstr "Stop"
 
 msgid "term_not_found"
 msgstr "Термін, що відповідає '%s', не знайдено"
@@ -768,3 +797,9 @@ msgstr "Додає кнопку 'X-Ray' у меню словника та вид
 msgid "yes"
 msgstr "Так"
 
+
+msgid "auto_update_ultra"
+msgstr "Ультра: перевіряє кожні %d сторінок"
+
+msgid "auto_fetch_page_interval_prompt"
+msgstr "Інтервал сторінок"

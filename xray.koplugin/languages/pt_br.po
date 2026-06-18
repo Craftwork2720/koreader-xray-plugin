@@ -8,11 +8,41 @@ msgstr ""
 msgid "about"
 msgstr "Sobre"
 
+msgid "ai_error"
+msgstr "AI Error: "
+
 msgid "ai_fetch_complete"
 msgstr "Dados obtidos de %s com sucesso!\n\nLivro: %s\nAutor: %s\n\nPersonagens: %d\nLocais: %d\nTemas: %d\nEventos: %d\nFiguras Históricas: %d\n\n%s\n\nRESUMO:\n%s"
 
 msgid "ai_fetch_complete_msg"
 msgstr "Obtenção de dados de IA concluída!"
+
+msgid "ai_key_required"
+msgstr "An AI API key is required."
+
+msgid "ai_merge_confirm_title"
+msgstr "AI Duplicate Detected"
+
+msgid "ai_merged_n"
+msgstr "Merged %d pair(s) successfully."
+
+msgid "ai_scanning_duplicates"
+msgstr "AI is scanning for duplicates..."
+
+msgid "auto_dupe_check_disabled"
+msgstr "Desativado"
+
+msgid "auto_dupe_check_enabled"
+msgstr "Ativado"
+
+msgid "auto_dupe_check_preference_desc"
+msgstr "Selecione sua preferência para detecção automática de duplicatas por IA:"
+
+msgid "auto_dupe_check_setting_desc"
+msgstr "Quando ativado, o X-Ray solicita automaticamente que a IA verifique se há personagens e locais duplicados após cada busca de dados. Se duplicatas forem detectadas, você será solicitado a revisá-las e mesclá-las.\n\nDesativar isso interromperá toda a varredura de duplicatas em segundo plano. Você ainda pode mesclar duplicatas manualmente através do menu de Personagens ou Locais.\n\nNota: cada verificação usa uma chamada de API da IA. Usuários em planos gratuitos ou com limites de cota podem preferir desativar esta opção."
+
+msgid "auto_dupe_check_setting_title"
+msgstr "Verificação de Duplicatas"
 
 msgid "auto_update_aggressive"
 msgstr "Agressivo: verifica a cada novo capítulo"
@@ -27,7 +57,7 @@ msgid "auto_update_economical"
 msgstr "Econômico: verifica a cada 15 min no máximo"
 
 msgid "auto_update_freq_about"
-msgstr "A atualização automática verifica novos dados de capítulos em segundo plano enquanto você lê.\n\nLIMITES E DESEMPENHO\nSolicitações frequentes em segundo plano podem esgotar a BATERIA e atingir os LIMITES de taxa do provedor de IA (especialmente em modelos Pro).\n\nMODOS\n• Desativado: Sem solicitações em segundo plano\n• Agressivo: Verifica toda vez que você entra em um novo capítulo\n• Equilibrado: Verifica no máximo a cada 5 minutos (recomendado)\n• Econômico: Verifica no máximo a cada 15 minutos\n• Esparso: Verifica no máximo a cada 30 minutos\n\nNota: Se um capítulo for pulado devido a limites de frequência, o X-Ray o incluirá automaticamente na próxima busca em segundo plano."
+msgstr "A atualização automática verifica novos dados de capítulos em segundo plano enquanto você lê.\n\nLIMITES E DESEMPENHO\nSolicitações frequentes em segundo plano podem esgotar a BATERIA e atingir os LIMITES de taxa do provedor de IA (especialmente em modelos Pro).\n\nMODOS\n• Ultra: Verifica a cada N páginas que você configurar (meio do capítulo)\n• Agressivo: Verifica toda vez que você entra em um novo capítulo\n• Equilibrado: Verifica no máximo a cada 5 minutos (recomendado)\n• Econômico: Verifica no máximo a cada 15 minutos\n• Esparso: Verifica no máximo a cada 30 minutos\n• Desativado: Sem solicitações em segundo plano\n\nNota: Se um capítulo for pulado devido a limites de frequência, o X-Ray o incluirá automaticamente na próxima busca em segundo plano."
 
 msgid "auto_update_freq_label"
 msgstr "Frequência de busca em segundo plano:"
@@ -66,12 +96,7 @@ msgid "book_mode_saved"
 msgstr "Modo do livro salvo!"
 
 msgid "book_type_about"
-msgstr "O Tipo de Livro determina qual estratégia de extração de AI é usada e quais recursos estão disponíveis.
-
-- Ficção: Foca na narrativa, personagens e linha do tempo do enredo.
-- Não-Ficção: Foca em termos, conceitos e figuras históricas.
-
-'Auto-Detectar' permitirá que a AI decida após a primeira busca."
+msgstr "The Book Type determines which AI extraction strategy is used and which features are available.\n\n- Fiction: Focuses on narrative, characters, and plot timeline.\n- Non-Fiction: Focuses on terms, concepts, and historical figures.\n\n'Auto-Detect' will let the AI decide after the first fetch."
 
 msgid "book_type_auto"
 msgstr "Auto-Detectar"
@@ -86,10 +111,7 @@ msgid "book_type_saved"
 msgstr "Tipo de livro salvo!"
 
 msgid "cache_cleared"
-msgstr "Cache limpo!
-
-Você agora pode buscar novos dados:
-Menu → X-Ray → Fetch AI Data"
+msgstr "Cache cleared!\n\nYou can now fetch new data:\nMenu → X-Ray → Fetch AI Data"
 
 msgid "cache_save_failed"
 msgstr "Falha ao salvar cache"
@@ -161,49 +183,16 @@ msgid "custom_api_saved"
 msgstr "Configuração da Custom API %d salva."
 
 msgid "desc_len_about_chars"
-msgstr "DESCRIÇÕES DE PERSONAGENS
-
-• Curto (~80 chars): Nome, papel e uma nota breve.
-• Padrão (~200 chars): Análise padrão.
-• Detalhado (~350 chars): Estudo rico de personagem com traços e motivações.
-• Muito Detalhado (~500 chars): Análise profunda.
-
-COMPENSAÇÃO
-Descrições mais longas → menos personagens retornados durante buscas iniciais/completas. Execuções subsequentes de 'Buscar Mais' não são afetadas."
+msgstr "CHARACTER DESCRIPTIONS\n\n• Short (~80 chars): Name, role, and a brief note.\n• Default (~200 chars): Standard analysis.\n• Detailed (~350 chars): Rich character study with traits and motivations.\n• Very Detailed (~500 chars): Deep analysis.\n\nTRADE-OFF\nLonger descriptions → fewer characters returned during initial/full fetches. Subsequent 'Fetch More' runs are unaffected."
 
 msgid "desc_len_about_hist"
-msgstr "BIOGRAFIAS DE FIGURAS HISTÓRICAS
-
-• Curto (~50 chars): Nome e papel principal.
-• Padrão (~100 chars): Biografia padrão.
-• Detalhado (~200 chars): Vida, importância e contexto do livro.
-• Muito Detalhado (~300 chars): Biografia abrangente.
-
-COMPENSAÇÃO
-Biografias mais longas → menos figuras históricas retornadas durante buscas iniciais/completas."
+msgstr "HISTORICAL FIGURE BIOGRAPHIES\n\n• Short (~50 chars): Name and primary role.\n• Default (~100 chars): Standard biography.\n• Detailed (~200 chars): Life, significance, and book context.\n• Very Detailed (~300 chars): Comprehensive biography.\n\nTRADE-OFF\nLonger biographies → fewer historical figures returned during initial/full fetches."
 
 msgid "desc_len_about_locs"
-msgstr "DESCRIÇÕES DE LOCAIS
-
-• Curto (~50 chars): Nome do local e contexto de uma linha.
-• Padrão (~100 chars): Descrição padrão.
-• Detalhado (~200 chars): Atmosfera, importância e eventos.
-• Muito Detalhado (~300 chars): Descrição completa.
-
-COMPENSAÇÃO
-Descrições mais longas → menos locais retornados durante buscas iniciais/completas."
+msgstr "LOCATION DESCRIPTIONS\n\n• Short (~50 chars): Place name and one-line context.\n• Default (~100 chars): Standard description.\n• Detailed (~200 chars): Atmosphere, significance, and events.\n• Very Detailed (~300 chars): Full description.\n\nTRADE-OFF\nLonger descriptions → fewer locations returned during initial/full fetches."
 
 msgid "desc_len_about_timeline"
-msgstr "LINHA DO TEMPO — UM EVENTO POR CAPÍTULO (sempre)
-
-A linha do tempo sempre tem exatamente uma entrada por capítulo. Esta configuração apenas afeta a quantidade de detalhes incluída em cada resumo.
-
-• Curto (~50 chars): Resumo breve de uma frase.
-• Padrão (~80 chars): Resumo padrão.
-• Detalhado (~150 chars): Inclui contexto e consequências.
-• Muito Detalhado (~200 chars): Descrição narrativa completa.
-
-Não há compensação de contagem para a linha do tempo."
+msgstr "TIMELINE — ONE EVENT PER CHAPTER (always)\n\nTimeline always has exactly one entry per chapter. This setting only affects how much detail is included in each summary.\n\n• Short (~50 chars): Brief one-phrase summary.\n• Default (~80 chars): Standard summary.\n• Detailed (~150 chars): Includes context and consequences.\n• Very Detailed (~200 chars): Full narrative description.\n\nThere is no count trade-off for the timeline."
 
 msgid "desc_len_default"
 msgstr "Padrão"
@@ -219,6 +208,12 @@ msgstr "Muito Detalhada"
 
 msgid "dont_ask_again"
 msgstr "Não perguntar novamente"
+
+msgid "entity_label_characters"
+msgstr "characters"
+
+msgid "entity_label_locations"
+msgstr "locations"
 
 msgid "entity_not_found"
 msgstr "'%s' não foi encontrado como personagem ou local."
@@ -368,15 +363,16 @@ msgid "linked_entries_enabled"
 msgstr "Ativado"
 
 msgid "linked_entries_setting_desc"
-msgstr "Entradas Vinculadas conecta automaticamente personagens, locais e figuras históricas quando eles são mencionados nas descrições uns dos outros.
-
-Desativar isso ocultará o botão 'Entradas Vinculadas' das caixas de diálogo de detalhes."
+msgstr "Linked Entries automatically connects characters, locations, and historical figures when they are mentioned in each other's descriptions.\n\nDisabling this will hide the 'Linked Entries' button from detail dialogs."
 
 msgid "logs_cleared"
 msgstr "Logs limpos!"
 
 msgid "looking_up_msg"
 msgstr "Buscando por '%s'..."
+
+msgid "low_conf_match"
+msgstr "Partial match — showing '%s' for your query. Tap below to fetch the exact term."
 
 msgid "mention_dismiss_btn"
 msgstr "✕"
@@ -471,6 +467,9 @@ msgstr "Buscar Mais Termos"
 msgid "menu_fetch_series_context"
 msgstr "Buscar / Atualizar Series Context"
 
+msgid "menu_frequency"
+msgstr "Frequência"
+
 msgid "menu_historical_figures"
 msgstr "Figuras Históricas"
 
@@ -524,6 +523,9 @@ msgstr "Ajustes do Modo X-Ray"
 
 msgid "merge_back"
 msgstr "← Back"
+
+msgid "merge_button"
+msgstr "Merge"
 
 msgid "merge_confirm"
 msgstr "Mesclar %s em %s? A entrada secundária será excluída e seus aliases serão absorvidos."
@@ -588,11 +590,17 @@ msgstr "Sem dados de personagens ainda.\n\nUse 'Buscar Dados X-Ray' primeiro."
 msgid "no_data_prompt"
 msgstr "Não foram encontrados dados de X-Ray para este livro. Deseja obter da IA agora?"
 
+msgid "no_duplicates_found"
+msgstr "No duplicates found."
+
 msgid "no_historical_data"
 msgstr "Sem dados de figuras históricas ainda.\n\nUse 'Buscar Dados X-Ray' primeiro.\n\nA IA detectará figuras históricas reais mencionadas no livro."
 
 msgid "no_location_data"
 msgstr "Sem dados de locais ainda. Use 'Buscar Dados X-Ray' primeiro."
+
+msgid "no_merges_performed"
+msgstr "No merges were performed."
 
 msgid "no_terms_data"
 msgstr "Nenhum dado de termo ainda. Por favor, use 'Fetch X-Ray Data' primeiro."
@@ -606,11 +614,17 @@ msgstr "OK"
 msgid "path"
 msgstr "plugins/xray.koplugin"
 
+msgid "pending_duplicates_prompt"
+msgstr "AI found %d possible duplicate(s) from the last fetch. Review now?"
+
 msgid "plugin_description"
 msgstr "Transforme sua experiência de leitura com análise de livros por IA, igual ao Amazon Kindle X-Ray!"
 
 msgid "quick_menu_title"
 msgstr "Menu rápido do X-Ray"
+
+msgid "reason"
+msgstr "Reason"
 
 msgid "reasoning_about"
 msgstr "Controls 'thinking' depth for reasoning models:\n\n• Unset: No specific instruction sent; model uses its internal defaults.\n• Low: Fast, economical extraction for simple books.\n• Medium: Balanced depth for most narratives.\n• High: Detailed analysis for complex character webs.\n\nApplies to: GPT-5.x, DeepSeek Reasoner, Claude 4.5+ (extended thinking), and Gemini 2.5+."
@@ -626,6 +640,12 @@ msgstr "Médio"
 
 msgid "reasoning_unset"
 msgstr "Não definido (Padrão)"
+
+msgid "relookup_button"
+msgstr "Re-lookup '%s'"
+
+msgid "review"
+msgstr "Review"
 
 msgid "save"
 msgstr "Salvar"
@@ -655,9 +675,7 @@ msgid "series_context_loaded"
 msgstr "Series context carregado (%d livros anteriores)."
 
 msgid "series_context_prompt_text"
-msgstr "Este parece ser o Livro %d de '%s'. Carregar um resumo do(s) %d livro(s) anterior(es)?
-
-(Você pode desativar isso em Configurações → Series Context)"
+msgstr "This appears to be Book %d of '%s'. Load a recap of the previous %d book(s)?\n\n(You can disable this in Settings → Series Context)"
 
 msgid "series_context_prompt_title"
 msgstr "Série Detectada"
@@ -674,6 +692,9 @@ msgstr "── Prior Books ──"
 msgid "series_prior_label"
 msgstr "[Anterior]"
 
+msgid "skip"
+msgstr "Skip"
+
 msgid "spoiler_free_about"
 msgstr "O modo sem spoilers limita a extração de IA às páginas que você já leu (até sua página atual), evitando spoilers de capítulos futuros.\n\nO modo de livro completo analisa todo o livro, o que pode conter spoilers."
 
@@ -688,6 +709,9 @@ msgstr "Selecione sua preferência de spoilers para os dados do X-Ray:"
 
 msgid "spoiler_preference_title"
 msgstr "Preferência de Spoilers"
+
+msgid "stop"
+msgstr "Stop"
 
 msgid "term_not_found"
 msgstr "Nenhum termo encontrado correspondente a '%s'"
@@ -773,3 +797,9 @@ msgstr "Adiciona um botão 'X-Ray' aos menus de dicionário e seleção para con
 msgid "yes"
 msgstr "Sim"
 
+
+msgid "auto_update_ultra"
+msgstr "Ultra: verifica a cada %d páginas"
+
+msgid "auto_fetch_page_interval_prompt"
+msgstr "Intervalo de páginas"

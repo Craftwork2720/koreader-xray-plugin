@@ -8,11 +8,41 @@ msgstr ""
 msgid "about"
 msgstr "О программе"
 
+msgid "ai_error"
+msgstr "AI Error: "
+
 msgid "ai_fetch_complete"
 msgstr "Успешно получено от %s!\n\nКнига: %s\nАвтор: %s\n\nПерсонажи: %d\nЛокации: %d\nТемы: %d\nСобытия: %d\nИст. личности: %d\n\n%s\n\nОБЗОР:\n%s"
 
 msgid "ai_fetch_complete_msg"
 msgstr "Получение данных ИИ завершено!"
+
+msgid "ai_key_required"
+msgstr "An AI API key is required."
+
+msgid "ai_merge_confirm_title"
+msgstr "AI Duplicate Detected"
+
+msgid "ai_merged_n"
+msgstr "Merged %d pair(s) successfully."
+
+msgid "ai_scanning_duplicates"
+msgstr "AI is scanning for duplicates..."
+
+msgid "auto_dupe_check_disabled"
+msgstr "Выключено"
+
+msgid "auto_dupe_check_enabled"
+msgstr "Включено"
+
+msgid "auto_dupe_check_preference_desc"
+msgstr "Выберите предпочтение для автоматического обнаружения дубликатов ИИ:"
+
+msgid "auto_dupe_check_setting_desc"
+msgstr "Если включено, X-Ray автоматически запрашивает у ИИ проверку на наличие повторяющихся персонажей и локаций после каждого получения данных. В случае обнаружения дубликатов вам будет предложено просмотреть и объединить их.\n\nОтключение остановит фоновое сканирование дубликатов. Вы по-прежнему можете объединять дубликаты вручную через меню персонажей или локаций.\n\nПримечание: каждая проверка использует один запрос к API ИИ. Пользователи бесплатных или ограниченных тарифных планов могут предпочесть отключить эту функцию."
+
+msgid "auto_dupe_check_setting_title"
+msgstr "Проверка дубликатов"
 
 msgid "auto_update_aggressive"
 msgstr "Агрессивный: проверка в каждой главе"
@@ -27,7 +57,7 @@ msgid "auto_update_economical"
 msgstr "Экономный: раз в 15 мин"
 
 msgid "auto_update_freq_about"
-msgstr "Автообновление проверяет наличие новых данных о главах в фоновом режиме во время чтения.\n\nЛИМИТЫ И ПРОИЗВОДИТЕЛЬНОСТЬ\nЧастые фоновые запросы могут разряжать БАТАРЕЮ и привести к достижению ЛИМИТОВ API.\n\nРЕЖИМЫ\n• Выключено: фоновые запросы не выполняются\n• Агрессивный: проверка при входе в каждую новую главу\n• Сбалансированный: проверка не чаще чем раз в 5 минут (рекомендуется)\n• Экономный: проверка не чаще чем раз в 15 минут\n• Редкий: проверка не чаще чем раз в 30 минут\n\nПримечание: если глава была пропущена из-за лимитов частоты, X-Ray автоматически включит её в следующее фоновое обновление."
+msgstr "Автообновление проверяет наличие новых данных о главах в фоновом режиме во время чтения.\n\nЛИМИТЫ И ПРОИЗВОДИТЕЛЬНОСТЬ\nЧастые фоновые запросы могут разряжать БАТАРЕЮ и привести к достижению ЛИМИТОВ API.\n\nРЕЖИМЫ\n• Ультра: Проверяет каждые N страниц, настроенных вами (внутри главы)\n• Агрессивный: проверка при входе в каждую новую главу\n• Сбалансированный: проверка не чаще чем раз в 5 минут (рекомендуется)\n• Экономный: проверка не чаще чем раз в 15 минут\n• Редкий: проверка не чаще чем раз в 30 минут\n• Выключено: фоновые запросы не выполняются\n\nПримечание: если глава была пропущена из-за лимитов частоты, X-Ray автоматически включит её в следующее фоновое обновление."
 
 msgid "auto_update_freq_label"
 msgstr "Частота фонового получения:"
@@ -66,12 +96,7 @@ msgid "book_mode_saved"
 msgstr "Режим книги сохранен!"
 
 msgid "book_type_about"
-msgstr "Тип книги определяет, какая стратегия извлечения AI используется и какие функции доступны.
-
-- Художественная: фокус на повествовании, персонажах и хронологии сюжета.
-- Документальная: фокус на терминах, понятиях и исторических личностях.
-
-«Автоопределение» позволит AI сделать выбор после первой загрузки."
+msgstr "The Book Type determines which AI extraction strategy is used and which features are available.\n\n- Fiction: Focuses on narrative, characters, and plot timeline.\n- Non-Fiction: Focuses on terms, concepts, and historical figures.\n\n'Auto-Detect' will let the AI decide after the first fetch."
 
 msgid "book_type_auto"
 msgstr "Автоопределение"
@@ -158,49 +183,16 @@ msgid "custom_api_saved"
 msgstr "Конфигурация Custom API %d сохранена."
 
 msgid "desc_len_about_chars"
-msgstr "ОПИСАНИЯ ПЕРСОНАЖЕЙ
-
-• Коротко (~80 символов): Имя, роль и краткое примечание.
-• Стандартно (~200 символов): Стандартный анализ.
-• Подробно (~350 символов): Развернутое исследование персонажа с чертами характера и мотивами.
-• Очень подробно (~500 символов): Глубокий анализ.
-
-КОМПРОМИСС
-Более длинные описания → меньше персонажей, возвращаемых при начальной/полной загрузке. Последующие запуски «Загрузить еще» не затрагиваются."
+msgstr "CHARACTER DESCRIPTIONS\n\n• Short (~80 chars): Name, role, and a brief note.\n• Default (~200 chars): Standard analysis.\n• Detailed (~350 chars): Rich character study with traits and motivations.\n• Very Detailed (~500 chars): Deep analysis.\n\nTRADE-OFF\nLonger descriptions → fewer characters returned during initial/full fetches. Subsequent 'Fetch More' runs are unaffected."
 
 msgid "desc_len_about_hist"
-msgstr "БИОГРАФИИ ИСТОРИЧЕСКИХ ЛИЧНОСТЕЙ
-
-• Коротко (~50 символов): Имя и основная роль.
-• Стандартно (~100 символов): Стандартная биография.
-• Подробно (~200 символов): Жизнь, значимость и контекст книги.
-• Очень подробно (~300 символов): Полная биография.
-
-КОМПРОМИСС
-Более длинные биографии → меньше исторических личностей, возвращаемых при начальной/полной загрузке."
+msgstr "HISTORICAL FIGURE BIOGRAPHIES\n\n• Short (~50 chars): Name and primary role.\n• Default (~100 chars): Standard biography.\n• Detailed (~200 chars): Life, significance, and book context.\n• Very Detailed (~300 chars): Comprehensive biography.\n\nTRADE-OFF\nLonger biographies → fewer historical figures returned during initial/full fetches."
 
 msgid "desc_len_about_locs"
-msgstr "ОПИСАНИЯ МЕСТ
-
-• Коротко (~50 символов): Название места и краткий контекст.
-• Стандартно (~100 символов): Стандартное описание.
-• Подробно (~200 символов): Атмосфера, значимость и события.
-• Очень подробно (~300 символов): Полное описание.
-
-КОМПРОМИСС
-Более длинные описания → меньше локаций, возвращаемых при начальной/полной загрузке."
+msgstr "LOCATION DESCRIPTIONS\n\n• Short (~50 chars): Place name and one-line context.\n• Default (~100 chars): Standard description.\n• Detailed (~200 chars): Atmosphere, significance, and events.\n• Very Detailed (~300 chars): Full description.\n\nTRADE-OFF\nLonger descriptions → fewer locations returned during initial/full fetches."
 
 msgid "desc_len_about_timeline"
-msgstr "ХРОНОЛОГИЯ — ОДНО СОБЫТИЕ НА ГЛАВУ (всегда)
-
-Хронология всегда содержит ровно одну запись на главу. Эта настройка влияет только на то, насколько подробно описано каждое событие.
-
-• Коротко (~50 символов): Краткое описание одной фразой.
-• Стандартно (~80 символов): Стандартное описание.
-• Подробно (~150 символов): Включает контекст и последствия.
-• Очень подробно (~200 символов): Полное повествовательное описание.
-
-Количество записей в хронологии не меняется."
+msgstr "TIMELINE — ONE EVENT PER CHAPTER (always)\n\nTimeline always has exactly one entry per chapter. This setting only affects how much detail is included in each summary.\n\n• Short (~50 chars): Brief one-phrase summary.\n• Default (~80 chars): Standard summary.\n• Detailed (~150 chars): Includes context and consequences.\n• Very Detailed (~200 chars): Full narrative description.\n\nThere is no count trade-off for the timeline."
 
 msgid "desc_len_default"
 msgstr "Стандартно"
@@ -216,6 +208,12 @@ msgstr "Очень подробно"
 
 msgid "dont_ask_again"
 msgstr "Больше не спрашивать для этой книги"
+
+msgid "entity_label_characters"
+msgstr "characters"
+
+msgid "entity_label_locations"
+msgstr "locations"
 
 msgid "entity_not_found"
 msgstr "'%s' не найден как персонаж или место."
@@ -373,6 +371,9 @@ msgstr "Логи очищены!"
 msgid "looking_up_msg"
 msgstr "Поиск '%s'..."
 
+msgid "low_conf_match"
+msgstr "Partial match — showing '%s' for your query. Tap below to fetch the exact term."
+
 msgid "mention_dismiss_btn"
 msgstr "✕"
 
@@ -466,6 +467,9 @@ msgstr "Получить больше терминов"
 msgid "menu_fetch_series_context"
 msgstr "Получить / обновить контекст серии"
 
+msgid "menu_frequency"
+msgstr "Частота"
+
 msgid "menu_historical_figures"
 msgstr "Исторические личности"
 
@@ -519,6 +523,9 @@ msgstr "Настройки режима X-Ray"
 
 msgid "merge_back"
 msgstr "← Back"
+
+msgid "merge_button"
+msgstr "Merge"
 
 msgid "merge_confirm"
 msgstr "Объединить %s с %s? Вторичная запись будет удалена, а ее псевдонимы поглощены."
@@ -583,11 +590,17 @@ msgstr "Данных о персонажах пока нет.\n\nПожалуй�
 msgid "no_data_prompt"
 msgstr "Данные X-Ray для этой книги не найдены. Хотите получить их через ИИ сейчас?"
 
+msgid "no_duplicates_found"
+msgstr "No duplicates found."
+
 msgid "no_historical_data"
 msgstr "Данных об исторических личностях пока нет.\n\nПожалуйста, сначала используйте 'Получить данные X-Ray'.\n\nИИ обнаружит реальных исторических личностей, упомянутых в книге."
 
 msgid "no_location_data"
 msgstr "Данных о местах пока нет. Пожалуйста, сначала используйте 'Получить данные X-Ray'."
+
+msgid "no_merges_performed"
+msgstr "No merges were performed."
 
 msgid "no_terms_data"
 msgstr "Данные терминов еще отсутствуют. Пожалуйста, сначала используйте 'Fetch X-Ray Data'."
@@ -601,11 +614,17 @@ msgstr "ОК"
 msgid "path"
 msgstr "plugins/xray.koplugin"
 
+msgid "pending_duplicates_prompt"
+msgstr "AI found %d possible duplicate(s) from the last fetch. Review now?"
+
 msgid "plugin_description"
 msgstr "Улучшите чтение с помощью анализа книг на базе ИИ, как в Kindle X-Ray!"
 
 msgid "quick_menu_title"
 msgstr "Быстрое меню X-Ray"
+
+msgid "reason"
+msgstr "Reason"
 
 msgid "reasoning_about"
 msgstr "Controls 'thinking' depth for reasoning models:\n\n• Unset: No specific instruction sent; model uses its internal defaults.\n• Low: Fast, economical extraction for simple books.\n• Medium: Balanced depth for most narratives.\n• High: Detailed analysis for complex character webs.\n\nApplies to: GPT-5.x, DeepSeek Reasoner, Claude 4.5+ (extended thinking), and Gemini 2.5+."
@@ -621,6 +640,12 @@ msgstr "Средний"
 
 msgid "reasoning_unset"
 msgstr "Не задано (по умолчанию)"
+
+msgid "relookup_button"
+msgstr "Re-lookup '%s'"
+
+msgid "review"
+msgstr "Review"
 
 msgid "save"
 msgstr "Сохранить"
@@ -650,9 +675,7 @@ msgid "series_context_loaded"
 msgstr "Контекст серии загружен (%d предыдущих книг)."
 
 msgid "series_context_prompt_text"
-msgstr "Похоже, это книга %d из серии '%s'. Загрузить краткое содержание предыдущих %d книг(и)?
-
-(Вы можете отключить это в Настройки → Series Context)"
+msgstr "This appears to be Book %d of '%s'. Load a recap of the previous %d book(s)?\n\n(You can disable this in Settings → Series Context)"
 
 msgid "series_context_prompt_title"
 msgstr "Серия обнаружена"
@@ -669,6 +692,9 @@ msgstr "── Prior Books ──"
 msgid "series_prior_label"
 msgstr "[Предыдущие]"
 
+msgid "skip"
+msgstr "Skip"
+
 msgid "spoiler_free_about"
 msgstr "Режим без спойлеров ограничивает анализ ИИ страницами, которые вы уже прочитали (до вашей текущей страницы), предотвращая спойлеры из будущих глав.\n\nРежим всей книги анализирует всю книгу целиком, что может содержать спойлеры."
 
@@ -683,6 +709,9 @@ msgstr "Выберите настройки спойлеров для данны
 
 msgid "spoiler_preference_title"
 msgstr "Настройки спойлеров"
+
+msgid "stop"
+msgstr "Stop"
 
 msgid "term_not_found"
 msgstr "Термин, соответствующий '%s', не найден"
@@ -768,3 +797,9 @@ msgstr "Добавляет кнопку 'X-Ray' в меню словаря и в
 msgid "yes"
 msgstr "Да"
 
+
+msgid "auto_update_ultra"
+msgstr "Ультра: проверяет каждые %d страниц"
+
+msgid "auto_fetch_page_interval_prompt"
+msgstr "Интервал страниц"

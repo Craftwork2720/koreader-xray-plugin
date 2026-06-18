@@ -8,11 +8,41 @@ msgstr ""
 msgid "about"
 msgstr "À propos"
 
+msgid "ai_error"
+msgstr "AI Error: "
+
 msgid "ai_fetch_complete"
 msgstr "Récupéré avec succès de %s !\n\nLivre : %s\nAuteur : %s\n\nPersonnages : %d\nLieux : %d\nThèmes : %d\nÉvénements : %d\nPersonnes historiques : %d\n\n%s\n\nRÉSUMÉ :\n%s"
 
 msgid "ai_fetch_complete_msg"
 msgstr "Récupération IA terminée !"
+
+msgid "ai_key_required"
+msgstr "An AI API key is required."
+
+msgid "ai_merge_confirm_title"
+msgstr "AI Duplicate Detected"
+
+msgid "ai_merged_n"
+msgstr "Merged %d pair(s) successfully."
+
+msgid "ai_scanning_duplicates"
+msgstr "AI is scanning for duplicates..."
+
+msgid "auto_dupe_check_disabled"
+msgstr "Désactivé"
+
+msgid "auto_dupe_check_enabled"
+msgstr "Activé"
+
+msgid "auto_dupe_check_preference_desc"
+msgstr "Sélectionnez votre préférence pour la détection automatique des doublons par IA :"
+
+msgid "auto_dupe_check_setting_desc"
+msgstr "Lorsqu'il est activé, X-Ray demande automatiquement à l'IA de vérifier les doublons de personnages et de lieux après chaque récupération de données. Si des doublons sont détectés, vous serez invité à les examiner et à les fusionner.\n\nDésactiver cette option arrêtera toute recherche de doublons en arrière-plan. Vous pouvez toujours fusionner les doublons manuellement via le menu Personnages ou Lieux.\n\nRemarque : chaque vérification utilise un appel à l'API IA. Les utilisateurs disposant d'un forfait gratuit ou limité en quota préféreront peut-être désactiver cette option."
+
+msgid "auto_dupe_check_setting_title"
+msgstr "Vérification des doublons"
 
 msgid "auto_update_aggressive"
 msgstr "Agressif : vérifie chaque nouveau chapitre"
@@ -27,7 +57,7 @@ msgid "auto_update_economical"
 msgstr "Économique : vérifie max toutes les 15 min"
 
 msgid "auto_update_freq_about"
-msgstr "La mise à jour automatique vérifie les nouvelles données de chapitre en arrière-plan pendant que vous lisez.\n\nLIMITES ET PERFORMANCE\nLes requêtes fréquentes en arrière-plan peuvent vider la BATTERIE et atteindre les LIMITES DE TAUX du fournisseur IA.\n\nMODES\n• Désactivé : Pas de requêtes en arrière-plan\n• Agressif : Vérifie chaque fois que vous entrez dans un nouveau chapitre\n• Équilibré : Vérifie au plus toutes les 5 minutes (recommandé)\n• Économique : Vérifie au plus toutes les 15 minutes\n• Clairsemé : Vérifie au plus toutes les 30 minutes\n\nNote : Si un chapitre est sauté en raison des limites de fréquence, X-Ray l'inclura automatiquement dans la prochaine récupération en arrière-plan."
+msgstr "La mise à jour automatique vérifie les nouvelles données de chapitre en arrière-plan pendant que vous lisez.\n\nLIMITES ET PERFORMANCE\nLes requêtes fréquentes en arrière-plan peuvent vider la BATTERIE et atteindre les LIMITES DE TAUX du fournisseur IA.\n\nMODES\n• Ultra : Vérifie toutes les N pages configurées (au milieu du chapitre)\n• Agressif : Vérifie chaque fois que vous entrez dans un nouveau chapitre\n• Équilibré : Vérifie au plus toutes les 5 minutes (recommandé)\n• Économique : Vérifie au plus toutes les 15 minutes\n• Clairsemé : Vérifie au plus toutes les 30 minutes\n• Désactivé : Pas de requêtes en arrière-plan\n\nNote : Si un chapitre est sauté en raison des limites de fréquence, X-Ray l'inclura automatiquement dans la prochaine récupération en arrière-plan."
 
 msgid "auto_update_freq_label"
 msgstr "Fréquence de récupération en arrière-plan :"
@@ -178,6 +208,12 @@ msgstr "Très détaillé"
 
 msgid "dont_ask_again"
 msgstr "Ne plus demander pour ce livre"
+
+msgid "entity_label_characters"
+msgstr "characters"
+
+msgid "entity_label_locations"
+msgstr "locations"
 
 msgid "entity_not_found"
 msgstr "'%s' n'a pas été trouvé comme personnage ou lieu."
@@ -335,6 +371,9 @@ msgstr "Logs effacés !"
 msgid "looking_up_msg"
 msgstr "Recherche de '%s'..."
 
+msgid "low_conf_match"
+msgstr "Partial match — showing '%s' for your query. Tap below to fetch the exact term."
+
 msgid "mention_dismiss_btn"
 msgstr "✕"
 
@@ -428,6 +467,9 @@ msgstr "Récupérer plus de termes"
 msgid "menu_fetch_series_context"
 msgstr "Récupérer / Rafraîchir Series Context"
 
+msgid "menu_frequency"
+msgstr "Fréquence"
+
 msgid "menu_historical_figures"
 msgstr "Figures Historiques"
 
@@ -481,6 +523,9 @@ msgstr "Paramètres du mode X-Ray"
 
 msgid "merge_back"
 msgstr "← Back"
+
+msgid "merge_button"
+msgstr "Merge"
 
 msgid "merge_confirm"
 msgstr "Fusionner %s dans %s ? L'entrée secondaire sera supprimée et ses alias seront absorbés."
@@ -545,11 +590,17 @@ msgstr "Pas encore de données sur les personnages.\n\nVeuillez d'abord 'Récup�
 msgid "no_data_prompt"
 msgstr "Aucune donnée X-Ray trouvée pour ce livre. Souhaitez-vous les récupérer via l'IA maintenant ?"
 
+msgid "no_duplicates_found"
+msgstr "No duplicates found."
+
 msgid "no_historical_data"
 msgstr "Pas encore de données sur les figures historiques.\n\nVeuillez d'abord 'Récupérer les données X-Ray'.\n\nL'IA détectera les personnages historiques réels mentionnés dans le livre."
 
 msgid "no_location_data"
 msgstr "Pas encore de données sur les lieux. Veuillez d'abord 'Récupérer les données X-Ray'."
+
+msgid "no_merges_performed"
+msgstr "No merges were performed."
 
 msgid "no_terms_data"
 msgstr "Aucune donnée de termes pour le moment. Veuillez d'abord utiliser « Fetch X-Ray Data »."
@@ -563,11 +614,17 @@ msgstr "OK"
 msgid "path"
 msgstr "plugins/xray.koplugin"
 
+msgid "pending_duplicates_prompt"
+msgstr "AI found %d possible duplicate(s) from the last fetch. Review now?"
+
 msgid "plugin_description"
 msgstr "Transformez votre expérience de lecture avec l'analyse de livre assistée par l'IA, tout comme Amazon Kindle X-Ray !"
 
 msgid "quick_menu_title"
 msgstr "Menu rapide X-Ray"
+
+msgid "reason"
+msgstr "Reason"
 
 msgid "reasoning_about"
 msgstr "Controls 'thinking' depth for reasoning models:\n\n• Unset: No specific instruction sent; model uses its internal defaults.\n• Low: Fast, economical extraction for simple books.\n• Medium: Balanced depth for most narratives.\n• High: Detailed analysis for complex character webs.\n\nApplies to: GPT-5.x, DeepSeek Reasoner, Claude 4.5+ (extended thinking), and Gemini 2.5+."
@@ -583,6 +640,12 @@ msgstr "Moyen"
 
 msgid "reasoning_unset"
 msgstr "Non défini (Par défaut)"
+
+msgid "relookup_button"
+msgstr "Re-lookup '%s'"
+
+msgid "review"
+msgstr "Review"
 
 msgid "save"
 msgstr "Enregistrer"
@@ -612,9 +675,7 @@ msgid "series_context_loaded"
 msgstr "Series context chargé (%d livres précédents)."
 
 msgid "series_context_prompt_text"
-msgstr "Ceci semble être le livre %d de « %s ». Charger un récapitulatif des %d livre(s) précédent(s) ?
-
-(Vous pouvez désactiver ceci dans Paramètres → Series Context)"
+msgstr "This appears to be Book %d of '%s'. Load a recap of the previous %d book(s)?\n\n(You can disable this in Settings → Series Context)"
 
 msgid "series_context_prompt_title"
 msgstr "Série détectée"
@@ -631,6 +692,9 @@ msgstr "── Prior Books ──"
 msgid "series_prior_label"
 msgstr "[Précédent]"
 
+msgid "skip"
+msgstr "Skip"
+
 msgid "spoiler_free_about"
 msgstr "Le mode sans spoiler limite l'extraction de l'IA aux pages que vous avez déjà lues (jusqu'à votre page actuelle), évitant ainsi les spoilers des chapitres futurs.\n\nLe mode Livre Complet analyse l'ensemble du livre, ce qui peut contenir des spoilers."
 
@@ -645,6 +709,9 @@ msgstr "Sélectionnez votre préférence de spoiler pour les données X-Ray :"
 
 msgid "spoiler_preference_title"
 msgstr "Préférence Spoiler"
+
+msgid "stop"
+msgstr "Stop"
 
 msgid "term_not_found"
 msgstr "Aucun terme trouvé correspondant à '%s'"
@@ -730,3 +797,9 @@ msgstr "Ajoute un bouton 'X-Ray' aux menus de dictionnaire et de sélection pour
 msgid "yes"
 msgstr "Oui"
 
+
+msgid "auto_update_ultra"
+msgstr "Ultra : vérifie toutes les %d pages"
+
+msgid "auto_fetch_page_interval_prompt"
+msgstr "Intervalle de pages"

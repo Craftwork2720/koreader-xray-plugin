@@ -8,11 +8,41 @@ msgstr ""
 msgid "about"
 msgstr "Hakkında"
 
+msgid "ai_error"
+msgstr "AI Error: "
+
 msgid "ai_fetch_complete"
 msgstr "%s üzerinden başarıyla çekildi!\n\nKitap: %s\nYazar: %s\n\nKarakterler: %d\nMekanlar: %d\nTemalar: %d\nZaman Çizelgesi Olayları: %d\nTarihi Kişiler: %d\n\n%s\n\nÖZET:\n%s"
 
 msgid "ai_fetch_complete_msg"
 msgstr "YZ Veri Çekme Tamamlandı!"
+
+msgid "ai_key_required"
+msgstr "An AI API key is required."
+
+msgid "ai_merge_confirm_title"
+msgstr "AI Duplicate Detected"
+
+msgid "ai_merged_n"
+msgstr "Merged %d pair(s) successfully."
+
+msgid "ai_scanning_duplicates"
+msgstr "AI is scanning for duplicates..."
+
+msgid "auto_dupe_check_disabled"
+msgstr "Devre Dışı"
+
+msgid "auto_dupe_check_enabled"
+msgstr "Etkin"
+
+msgid "auto_dupe_check_preference_desc"
+msgstr "Otomatik yapay zeka yinelenen algılama tercihinizi seçin:"
+
+msgid "auto_dupe_check_setting_desc"
+msgstr "Etkinleştirildiğinde, X-Ray her veri getirmeden sonra yapay zekadan yinelenen karakterleri ve konumları kontrol etmesini otomatik olarak ister. Yinelenenler algılanırsa, bunları incelemeniz ve birleştirmeniz istenir.\n\nBunu devre dışı bırakmak arka plandaki tüm yinelenen taramalarını durduracaktır. Yinelenenleri yine de Karakterler veya Konumlar menüsünden manuel olarak birleştirebilirsiniz.\n\nNot: Her kontrol bir yapay zeka API çağrısı kullanır. Ücretsiz veya kota sınırlı planlardaki kullanıcılar bunu devre dışı bırakmayı tercih edebilir."
+
+msgid "auto_dupe_check_setting_title"
+msgstr "Yinelenen Kontrolü"
 
 msgid "auto_update_aggressive"
 msgstr "Agresif: her yeni bölümde kontrol eder"
@@ -27,7 +57,7 @@ msgid "auto_update_economical"
 msgstr "Ekonomik: en fazla 15 dk'da bir kontrol eder"
 
 msgid "auto_update_freq_about"
-msgstr "Otomatik güncelleme, siz okurken arka planda yeni bölüm verilerini kontrol eder.\n\nSINIRLAR VE PERFORMANS\nSık arka plan istekleri PİL ÖMRÜNÜ tüketebilir ve AI SAĞLAYICI HIZ SINIRLARINA takılabilir (özellikle Pro modellerde).\n\nMODLAR\n• Devre Dışı: Arka plan isteği yapılmaz\n• Agresif: Her yeni bölüme girdiğinizde kontrol eder\n• Dengeli: En fazla 5 dakikada bir kontrol eder (önerilen)\n• Ekonomik: En fazla 15 dakikada bir kontrol eder\n• Seyrek: En fazla 30 dakikada bir kontrol eder\n\nNot: Frekans sınırları nedeniyle bir bölüm atlanırsa, X-Ray bir sonraki arka plan çekiminde onu otomatik olarak dahil edecektir."
+msgstr "Otomatik güncelleme, siz okurken arka planda yeni bölüm verilerini kontrol eder.\n\nSINIRLAR VE PERFORMANS\nSık arka plan istekleri PİL ÖMRÜNÜ tüketebilir ve AI SAĞLAYICI HIZ SINIRLARINA takılabilir (özellikle Pro modellerde).\n\nMODLAR\n• Ultra: Yapılandırdığınız her N sayfada bir kontrol eder (bölüm ortası)\n• Agresif: Her yeni bölüme girdiğinizde kontrol eder\n• Dengeli: En fazla 5 dakikada bir kontrol eder (önerilen)\n• Ekonomik: En fazla 15 dakikada bir kontrol eder\n• Seyrek: En fazla 30 dakikada bir kontrol eder\n• Devre Dışı: Arka plan isteği yapılmaz\n\nNot: Frekans sınırları nedeniyle bir bölüm atlanırsa, X-Ray bir sonraki arka plan çekiminde onu otomatik olarak dahil edecektir."
 
 msgid "auto_update_freq_label"
 msgstr "Arka plan çekim sıklığı:"
@@ -66,12 +96,7 @@ msgid "book_mode_saved"
 msgstr "Kitap modu kaydedildi!"
 
 msgid "book_type_about"
-msgstr "Kitap Türü, hangi AI çıkarma stratejisinin kullanılacağını ve hangi özelliklerin mevcut olacağını belirler.
-
-- Kurgu: Anlatı, karakterler ve olay örgüsü zaman çizelgesine odaklanır.
-- Kurgu Dışı: Terimlere, kavramlara ve tarihsel kişiliklere odaklanır.
-
-'Otomatik Algıla', ilk getirme işleminden sonra AI'nın karar vermesini sağlar."
+msgstr "The Book Type determines which AI extraction strategy is used and which features are available.\n\n- Fiction: Focuses on narrative, characters, and plot timeline.\n- Non-Fiction: Focuses on terms, concepts, and historical figures.\n\n'Auto-Detect' will let the AI decide after the first fetch."
 
 msgid "book_type_auto"
 msgstr "Otomatik Algıla"
@@ -158,49 +183,16 @@ msgid "custom_api_saved"
 msgstr "Custom API %d yapılandırması kaydedildi."
 
 msgid "desc_len_about_chars"
-msgstr "KARAKTER AÇIKLAMALARI
-
-• Kısa (~80 karakter): İsim, rol ve kısa bir not.
-• Varsayılan (~200 karakter): Standart analiz.
-• Detaylı (~350 karakter): Özellikler ve motivasyonlarla zengin karakter incelemesi.
-• Çok Detaylı (~500 karakter): Derin analiz.
-
-ÖDÜNLEŞİM
-Daha uzun açıklamalar → ilk/tam getirme sırasında daha az karakter döndürülür. Sonraki 'Daha Fazla Getir' işlemleri etkilenmez."
+msgstr "CHARACTER DESCRIPTIONS\n\n• Short (~80 chars): Name, role, and a brief note.\n• Default (~200 chars): Standard analysis.\n• Detailed (~350 chars): Rich character study with traits and motivations.\n• Very Detailed (~500 chars): Deep analysis.\n\nTRADE-OFF\nLonger descriptions → fewer characters returned during initial/full fetches. Subsequent 'Fetch More' runs are unaffected."
 
 msgid "desc_len_about_hist"
-msgstr "TARİHSEL KİŞİLİK BİYOGRAFİLERİ
-
-• Kısa (~50 karakter): İsim ve birincil rol.
-• Varsayılan (~100 karakter): Standart biyografi.
-• Detaylı (~200 karakter): Yaşam, önem ve kitap bağlamı.
-• Çok Detaylı (~300 karakter): Kapsamlı biyografi.
-
-ÖDÜNLEŞİM
-Daha uzun biyografiler → ilk/tam getirme sırasında daha az tarihsel kişilik döndürülür."
+msgstr "HISTORICAL FIGURE BIOGRAPHIES\n\n• Short (~50 chars): Name and primary role.\n• Default (~100 chars): Standard biography.\n• Detailed (~200 chars): Life, significance, and book context.\n• Very Detailed (~300 chars): Comprehensive biography.\n\nTRADE-OFF\nLonger biographies → fewer historical figures returned during initial/full fetches."
 
 msgid "desc_len_about_locs"
-msgstr "KONUM AÇIKLAMALARI
-
-• Kısa (~50 karakter): Yer ismi ve bir satırlık bağlam.
-• Varsayılan (~100 karakter): Standart açıklama.
-• Detaylı (~200 karakter): Atmosfer, önem ve olaylar.
-• Çok Detaylı (~300 karakter): Tam açıklama.
-
-ÖDÜNLEŞİM
-Daha uzun açıklamalar → ilk/tam getirme sırasında daha az konum döndürülür."
+msgstr "LOCATION DESCRIPTIONS\n\n• Short (~50 chars): Place name and one-line context.\n• Default (~100 chars): Standard description.\n• Detailed (~200 chars): Atmosphere, significance, and events.\n• Very Detailed (~300 chars): Full description.\n\nTRADE-OFF\nLonger descriptions → fewer locations returned during initial/full fetches."
 
 msgid "desc_len_about_timeline"
-msgstr "ZAMAN ÇİZELGESİ — BÖLÜM BAŞINA BİR ETKİNLİK (her zaman)
-
-Zaman çizelgesinde her zaman bölüm başına tam olarak bir girdi bulunur. Bu ayar sadece her özetin ne kadar detay içereceğini etkiler.
-
-• Kısa (~50 karakter): Kısa bir cümlelik özet.
-• Varsayılan (~80 karakter): Standart özet.
-• Detaylı (~150 karakter): Bağlam ve sonuçları içerir.
-• Çok Detaylı (~200 karakter): Tam anlatı açıklaması.
-
-Zaman çizelgesi için sayısal bir ödünleşim yoktur."
+msgstr "TIMELINE — ONE EVENT PER CHAPTER (always)\n\nTimeline always has exactly one entry per chapter. This setting only affects how much detail is included in each summary.\n\n• Short (~50 chars): Brief one-phrase summary.\n• Default (~80 chars): Standard summary.\n• Detailed (~150 chars): Includes context and consequences.\n• Very Detailed (~200 chars): Full narrative description.\n\nThere is no count trade-off for the timeline."
 
 msgid "desc_len_default"
 msgstr "Varsayılan"
@@ -216,6 +208,12 @@ msgstr "Çok Detaylı"
 
 msgid "dont_ask_again"
 msgstr "Bu kitap için bir daha sorma"
+
+msgid "entity_label_characters"
+msgstr "characters"
+
+msgid "entity_label_locations"
+msgstr "locations"
 
 msgid "entity_not_found"
 msgstr "'%s' bir karakter veya konum olarak bulunamadı."
@@ -373,6 +371,9 @@ msgstr "Günlükler temizlendi!"
 msgid "looking_up_msg"
 msgstr "'%s' aranıyor..."
 
+msgid "low_conf_match"
+msgstr "Partial match — showing '%s' for your query. Tap below to fetch the exact term."
+
 msgid "mention_dismiss_btn"
 msgstr "✕"
 
@@ -466,6 +467,9 @@ msgstr "Daha Fazla Terim Getir"
 msgid "menu_fetch_series_context"
 msgstr "Seri Bağlamını Getir / Yenile"
 
+msgid "menu_frequency"
+msgstr "Sıklık"
+
 msgid "menu_historical_figures"
 msgstr "Tarihi Kişiler"
 
@@ -519,6 +523,9 @@ msgstr "X-Ray Modu Ayarları"
 
 msgid "merge_back"
 msgstr "← Back"
+
+msgid "merge_button"
+msgstr "Merge"
 
 msgid "merge_confirm"
 msgstr "%s, %s içine birleştirilsin mi? İkincil giriş silinecek ve takma adları absorbe edilecektir."
@@ -583,11 +590,17 @@ msgstr "Henüz karakter verisi yok.\n\nLütfen önce 'X-Ray Verilerini Çek' se�
 msgid "no_data_prompt"
 msgstr "Bu kitap için X-Ray verisi bulunamadı. Şimdi AI'dan çekmek ister misiniz?"
 
+msgid "no_duplicates_found"
+msgstr "No duplicates found."
+
 msgid "no_historical_data"
 msgstr "Henüz tarihi kişi verisi yok.\n\nLütfen önce 'X-Ray Verilerini Çek' seçeneğini kullanın.\n\nAI, kitapta geçen gerçek tarihi kişileri tespit edecektir."
 
 msgid "no_location_data"
 msgstr "Henüz mekan verisi yok. Lütfen önce 'X-Ray Verilerini Çek' seçeneğini kullanın."
+
+msgid "no_merges_performed"
+msgstr "No merges were performed."
 
 msgid "no_terms_data"
 msgstr "Henüz terim verisi yok. Lütfen önce 'X-Ray Verilerini Getir' seçeneğini kullanın."
@@ -601,11 +614,17 @@ msgstr "Tamam"
 msgid "path"
 msgstr "plugins/xray.koplugin"
 
+msgid "pending_duplicates_prompt"
+msgstr "AI found %d possible duplicate(s) from the last fetch. Review now?"
+
 msgid "plugin_description"
 msgstr "Amazon Kindle X-Ray gibi, YZ destekli kitap analizi ile okuma deneyiminizi dönüştürün!"
 
 msgid "quick_menu_title"
 msgstr "X-Ray Hızlı Menü"
+
+msgid "reason"
+msgstr "Reason"
 
 msgid "reasoning_about"
 msgstr "Controls 'thinking' depth for reasoning models:\n\n• Unset: No specific instruction sent; model uses its internal defaults.\n• Low: Fast, economical extraction for simple books.\n• Medium: Balanced depth for most narratives.\n• High: Detailed analysis for complex character webs.\n\nApplies to: GPT-5.x, DeepSeek Reasoner, Claude 4.5+ (extended thinking), and Gemini 2.5+."
@@ -621,6 +640,12 @@ msgstr "Orta"
 
 msgid "reasoning_unset"
 msgstr "Ayarlanmamış (Varsayılan)"
+
+msgid "relookup_button"
+msgstr "Re-lookup '%s'"
+
+msgid "review"
+msgstr "Review"
 
 msgid "save"
 msgstr "Kaydet"
@@ -667,6 +692,9 @@ msgstr "── Prior Books ──"
 msgid "series_prior_label"
 msgstr "[Önceki]"
 
+msgid "skip"
+msgstr "Skip"
+
 msgid "spoiler_free_about"
 msgstr "Spoilersiz mod, AI çıkarımını zaten okuduğunuz sayfalarla (mevcut sayfanıza kadar) sınırlayarak gelecek bölümlerden spoiler yemenizi önler.\n\nTam Kitap Modu tüm kitabı analiz eder ve spoiler içerebilir."
 
@@ -681,6 +709,9 @@ msgstr "X-Ray verileri için spoiler tercihinizi seçin:"
 
 msgid "spoiler_preference_title"
 msgstr "Spoiler Tercihi"
+
+msgid "stop"
+msgstr "Stop"
 
 msgid "term_not_found"
 msgstr "'%s' ile eşleşen terim bulunamadı"
@@ -766,3 +797,9 @@ msgstr "Anında arama yapmak için sözlük ve seçim menülerine bir 'X-Ray' d�
 msgid "yes"
 msgstr "Evet"
 
+
+msgid "auto_update_ultra"
+msgstr "Ultra: her %d sayfada kontrol eder"
+
+msgid "auto_fetch_page_interval_prompt"
+msgstr "Sayfa aralığı"
